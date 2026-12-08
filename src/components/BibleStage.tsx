@@ -23,7 +23,7 @@ import type {
   VerseMark,
 } from '../types/bible';
 import { getBookIdByIndex, type UnifiedChapterPack } from '../utils/packLoader';
-import { codeToHtml, escHtml, parsingToHtml, txtToHtml } from '../utils/textRender';
+import { codeToHtml, lexiconToHtml, parsingToHtml, txtToHtml } from '../utils/textRender';
 import type { BcvAnchorRect } from './BcvPopover';
 import { getPackFor } from './KnowledgeSheet';
 
@@ -428,12 +428,7 @@ export function BibleStage({
     const caret = raw.indexOf('^');
     const headword = caret >= 0 ? raw.slice(0, caret).trim() : '';
     const body = caret >= 0 ? raw.slice(caret + 1).trim() : raw;
-    const htmlBody = escHtml(body)
-      .replace(
-        /\b([HG]\d{1,5})\b/g,
-        '<a class="strong text-[var(--blue)] border-b border-dotted border-[#dccdbd] cursor-pointer hover:bg-[var(--blue-soft)]" data-code="$1">$1</a>'
-      )
-      .replace(/\n/g, '<br>');
+    const htmlBody = lexiconToHtml(body);
 
     return (
       <div

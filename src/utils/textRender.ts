@@ -16,20 +16,50 @@ export function safeHtml(s: string): string {
       (_m, refCoord, label) =>
         `<a class="xref text-[var(--blue)] border-b border-dotted border-[var(--gold)] cursor-pointer hover:bg-[var(--gold-soft)] font-semibold" data-ref="${refCoord}">${label}</a>`
     )
-    .replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s[^&]*)?)&gt;/g, (_m, sl, name, attrs) => {
-      const tag = name.toLowerCase();
-      if (tag === 'br') return '<br>';
-      if (tag === 'font') {
-        if (sl) return '</span>';
-        const c = attrs.match(/color\s*=\s*(?:&quot;|&#39;)?([^&"'>\s;]+)/i);
-        const colorVal = c?.[1]?.trim() || '';
-        return SAFE_CSS_COLOR.test(colorVal) ? `<span style="color:${colorVal}">` : '<span>';
+    .replace(
+      /&lt;W\s*([HG]\d{1,5})&gt;/gi,
+      (_m, c) =>
+        `<a class="strong text-[var(--blue)] border-b border-dotted border-[#dccdbd] cursor-pointer hover:bg-[var(--blue-soft)]" data-code="${String(c).toUpperCase()}">${String(c).toUpperCase()}</a>`
+    )
+    .replace(
+      /&lt;(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s(?:[^&>]|&quot;|&#39;|&amp;)*)?)\s*\/?&gt;/g,
+      (_m, sl, name, attrs) => {
+        const tag = name.toLowerCase();
+        if (tag === 'br') return '<br>';
+        if (tag === 'font') {
+          if (sl) return '</span>';
+          const c = attrs.match(/color\s*=\s*(?:&quot;|&#39;)?([^&"'>\s;]+)/i);
+          const colorVal = c?.[1]?.trim() || '';
+          return SAFE_CSS_COLOR.test(colorVal) ? `<span style="color:${colorVal}">` : '<span>';
+        }
+        if (['b', 'i', 'u', 'sup', 'sub', 'em', 'strong', 'span', 'p'].includes(tag)) {
+          return `<${sl}${tag}>`;
+        }
+        return '';
       }
-      if (['b', 'i', 'u', 'sup', 'sub', 'em', 'strong', 'span'].includes(tag)) {
-        return `<${sl}${tag}>`;
+    );
+}
+
+export function lexiconToHtml(body: string): string {
+  // 1. Safely render <font color='...'>, <br>, <b>, <i>, <R ...>, <W H1234> tags
+  const safe = safeHtml(body).replace(/\r?\n/g, '<br>');
+  // 2. Link bare Strong's codes (H1234 / G5678) ONLY in text nodes outside existing <a> tags
+  let inAnchor = false;
+  return safe
+    .split(/(<[^>]*>)/)
+    .map((part) => {
+      if (part.startsWith('<')) {
+        if (/^<a\b/i.test(part)) inAnchor = true;
+        else if (/^<\/a>/i.test(part)) inAnchor = false;
+        return part;
       }
-      return '';
-    });
+      if (inAnchor) return part;
+      return part.replace(
+        /\b([HG]\d{1,5})\b/g,
+        '<a class="strong text-[var(--blue)] border-b border-dotted border-[#dccdbd] cursor-pointer hover:bg-[var(--blue-soft)]" data-code="$1">$1</a>'
+      );
+    })
+    .join('');
 }
 
 export function txtToHtml(t: string): string {
@@ -45,18 +75,20 @@ export function codeToHtml(t: string): string {
 }
 
 export function parsingToHtml(t: string, isNt = false): string {
-  const fontCls = isNt ? 'font-grk text-[1.03em]' : 'font-heb text-[1.05em]';
+  const fontCls = isNt ? 'font-grk' : 'font-heb';
+  const fontSize = isNt ? '1.03em' : '1.05em';
+  // Order matters! Convert source markers ([ ] @ # *) BEFORE injecting Tailwind HTML tags containing [...]
   return escHtml(t)
-    .replace(
-      /&lt;W\s*([HG]\d+)&gt;/g,
-      (_m, c) =>
-        `<a class="strong text-[var(--blue)] border-b border-dotted border-[#dccdbd] cursor-pointer hover:bg-[var(--blue-soft)]" data-code="${c}">${c}</a>`
-    )
-    .replace(/\[/g, `<span class="${fontCls}">`)
+    .replace(/\[/g, `<span class="${fontCls}" style="font-size:${fontSize}">`)
     .replace(/\]/g, '</span>')
     .replace(/@/g, '<br>&nbsp;→ ')
     .replace(/# /g, ': <span style="color:#a90ba4">')
-    .replace(/\*/g, '</span><br>');
+    .replace(/\*/g, '</span><br>')
+    .replace(
+      /&lt;W\s*([HG]\d+)&gt;/gi,
+      (_m, c) =>
+        `<a class="strong text-[var(--blue)] border-b border-dotted border-[#dccdbd] cursor-pointer hover:bg-[var(--blue-soft)]" data-code="${String(c).toUpperCase()}">${String(c).toUpperCase()}</a>`
+    );
 }
 
 export function sanitizeRichHtml(raw: string): string {
