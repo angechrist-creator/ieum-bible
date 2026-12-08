@@ -219,14 +219,6 @@ const VerseRow = memo(function VerseRow({
       >
         {verseNumKind === 2 ? `[${labelText}]` : verseNumKind === 1 ? `(${labelText})` : labelText}
       </span>
-      {hasPackData && (
-        <span
-          title="구절 배경/원어/도표 정보 열기"
-          className="mr-1.5 inline-flex items-center rounded bg-[var(--gold-soft)] px-1.5 py-0.2 text-[10px] font-sans font-bold text-[var(--gold)] border border-[var(--gold)]/30"
-        >
-          해설
-        </span>
-      )}
       {breakAfterNum && <br />}
       <span
         ref={bodyRef}
@@ -518,7 +510,7 @@ export function BibleStage({
         className="flex min-h-0 flex-1 flex-col overflow-hidden border border-[var(--line)] rounded-lg shadow-xs"
       >
         {/* Pane Toolbar */}
-        <header className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[var(--line)] bg-[var(--paper)]/90 px-2 py-1.5">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-[var(--line)] bg-[var(--paper)]/90 px-2 py-1.5">
           <div className="flex items-center gap-1 min-w-0">
             <select
               aria-label={`${paneId} 자료 종류`}
@@ -630,7 +622,7 @@ export function BibleStage({
           ref={(el) => {
             paneRefs.current[paneId] = el;
           }}
-          className="flex-1 overflow-y-auto px-3.5 py-2.5"
+          className="min-h-0 flex-1 overflow-y-auto px-3.5 py-2.5"
         >
           {!activeName ? (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-xs text-[var(--ink-soft)]">

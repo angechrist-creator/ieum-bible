@@ -847,10 +847,10 @@ export function KnowledgeSheet({
         role="dialog"
         aria-modal="false"
         aria-label="선택 구절 정보"
-        className="fixed bottom-0 left-0 right-0 z-40 mx-auto flex max-h-[68vh] max-w-5xl flex-col rounded-t-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl"
+        className="fixed bottom-0 left-0 right-0 z-40 mx-auto flex max-h-[72vh] max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl"
       >
-        <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-[var(--line)]" />
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--line-soft)] px-4 py-2.5">
+        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-[var(--line)]" />
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--line-soft)] px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <h3 className="truncate text-sm font-bold text-[var(--navy)]">
               {Bibleinfo.getFullBookName(bookIndex)} {chapIndex + 1}장 {verseOneBased}절 — {unit[0]}
@@ -862,19 +862,19 @@ export function KnowledgeSheet({
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--night-2)]"
+            className="flex shrink-0 items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--night-2)]"
           >
             <X className="h-3.5 w-3.5" /> 닫기
           </button>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto border-b border-[var(--line-soft)] bg-[var(--night)] px-4 py-1.5">
+        <nav className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-[var(--line-soft)] bg-[var(--night)] px-4 py-2">
           {order.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setActiveTab(cat)}
-              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 currentTab === cat
                   ? 'bg-[var(--navy)] text-white'
                   : 'text-[var(--ink-soft)] hover:bg-[var(--card)] hover:text-[var(--ink)]'
@@ -888,7 +888,7 @@ export function KnowledgeSheet({
           ))}
         </nav>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-3">
           {activeEntries.length === 0 ? (
             <p className="py-6 text-center text-sm text-[var(--ink-soft)]">
               이 단락에는 등록된 자료 카드가 없습니다.

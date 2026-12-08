@@ -111,7 +111,7 @@ export function SermonSearchModal({
       }}
     >
       <div className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--card)] shadow-2xl">
-        <header className="flex items-center justify-between border-b border-[var(--line-soft)] bg-[var(--paper)] px-4 py-3">
+        <header className="flex shrink-0 items-center justify-between border-b border-[var(--line-soft)] bg-[var(--paper)] px-4 py-3">
           <h3 className="text-sm font-bold text-[var(--navy)]">설교문 통합 검색</h3>
           <button
             type="button"
@@ -123,7 +123,7 @@ export function SermonSearchModal({
           </button>
         </header>
 
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line-soft)] bg-[var(--night)] px-4 py-2.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[var(--line-soft)] bg-[var(--night)] px-4 py-2.5">
           <input
             type="text"
             autoFocus
@@ -153,8 +153,8 @@ export function SermonSearchModal({
           )}
         </div>
 
-        <div className="grid min-h-[280px] flex-1 grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--line-soft)] overflow-hidden">
-          <div className="overflow-y-auto p-3 space-y-1.5">
+        <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--line-soft)] overflow-hidden">
+          <div className="min-h-0 overflow-y-auto p-3 space-y-1.5">
             {searchResults.length === 0 ? (
               <p className="py-12 text-center text-xs text-[var(--ink-soft)]">
                 검색어를 입력하거나 오피스에서 설교 원고를 작성해 보세요.
@@ -180,9 +180,9 @@ export function SermonSearchModal({
             )}
           </div>
 
-          <div className="flex flex-col overflow-hidden bg-[var(--paper)]">
+          <div className="flex min-h-0 flex-col overflow-hidden bg-[var(--paper)]">
             {activeHit?.sermon && (
-              <div className="flex items-center justify-between border-b border-[var(--line-soft)] px-3 py-2 text-xs">
+              <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-soft)] px-3 py-2 text-xs">
                 <span className="truncate font-bold text-[var(--navy)]">{activeHit.title}</span>
                 <button
                   type="button"
@@ -196,7 +196,7 @@ export function SermonSearchModal({
                 </button>
               </div>
             )}
-            <div className="flex-1 overflow-y-auto p-4 text-xs leading-relaxed whitespace-pre-wrap">
+            <div className="min-h-0 flex-1 overflow-y-auto p-4 text-xs leading-relaxed whitespace-pre-wrap">
               {activeHit ? (
                 activeHit.text
               ) : (

@@ -106,7 +106,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
     <main className="flex min-h-0 flex-1 overflow-hidden bg-[var(--night)] p-2 gap-2">
       {/* Book & Chapter Navigation Sidebar */}
       <aside className="flex w-64 shrink-0 flex-col overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--paper)] shadow-xs">
-        <div className="border-b border-[var(--line)] bg-[var(--navy)] px-3 py-2 text-white">
+        <div className="shrink-0 border-b border-[var(--line)] bg-[var(--navy)] px-3 py-2 text-white">
           <div className="flex items-center gap-1.5 text-xs font-bold">
             <BookOpen className="h-3.5 w-3.5 text-[var(--gold)]" />
             <span>구약 외경 · 제2경전 (18권)</span>
@@ -116,7 +116,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
           </p>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-2 space-y-3">
+        <div className="min-h-0 flex-1 overflow-y-auto p-2 space-y-3">
           <div>
             <div className="px-1.5 pb-1 text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold)]">
               제2경전 · 구약 외경 (14권)
@@ -188,7 +188,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
         style={{ backgroundColor: settings.BackColor1 || '#FBF8F0' }}
         className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-[var(--line)] shadow-xs"
       >
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--paper)] px-3.5 py-2">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--paper)] px-3.5 py-2">
           <div className="flex items-center gap-2">
             <h2 className="text-sm font-bold text-[var(--navy)]">
               {meta.ko} <span className="font-normal text-xs text-[var(--ink-soft)]">({meta.en})</span>
@@ -261,7 +261,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {loading ? (
             <div className="flex h-full items-center justify-center text-xs font-semibold text-[var(--gold)]">
               {meta.ko} 본문을 불러오는 중...

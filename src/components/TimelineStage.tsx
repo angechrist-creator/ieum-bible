@@ -493,7 +493,7 @@ export function TimelineStage({ onJumpToVerse }: TimelineStageProps) {
 
       {/* 3. Curated OT + NT Redemptive Summary */}
       {view === 'summary' && (
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">
           <div className="mx-auto max-w-5xl space-y-5">
             <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-4">
               <div>

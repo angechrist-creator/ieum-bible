@@ -273,9 +273,9 @@ export function OfficeStage({
   };
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden bg-[var(--night)]">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[var(--night)]">
       {/* Office Top Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-xs">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-xs">
         <div className="flex items-center gap-2">
           <span className="font-bold text-[var(--navy)]">문서 작업실 ({panes.length}/5창)</span>
           <button
@@ -310,7 +310,7 @@ export function OfficeStage({
         style={{
           gridTemplateColumns: `repeat(${Math.max(1, panes.length)}, minmax(0, 1fr))`,
         }}
-        className="grid flex-1 gap-2 overflow-hidden p-2"
+        className="grid min-h-0 flex-1 gap-2 overflow-hidden p-2"
       >
         {panes.map((pane, idx) => {
           const busyMsg = loadingMap[pane.id];
@@ -460,8 +460,8 @@ export function OfficeStage({
                   {busyMsg}
                 </div>
               ) : pane.pdfDoc ? (
-                <div className="flex flex-1 flex-col overflow-hidden bg-[#ECE7D9]">
-                  <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--paper)] px-3 py-1.5 text-xs">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[#ECE7D9]">
+                  <div className="flex shrink-0 items-center justify-between border-b border-[var(--line)] bg-[var(--paper)] px-3 py-1.5 text-xs">
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -517,7 +517,7 @@ export function OfficeStage({
                       </button>
                     </div>
                   </div>
-                  <div className="flex-1 overflow-auto p-4">
+                  <div className="min-h-0 flex-1 overflow-auto p-4">
                     <PdfCanvas
                       pdfDoc={pane.pdfDoc}
                       pageNum={pane.pdfPage || 1}
@@ -527,7 +527,7 @@ export function OfficeStage({
                 </div>
               ) : pane.previewMd ? (
                 <div
-                  className="prose prose-sm max-w-none flex-1 overflow-y-auto p-5 text-[13.5px] leading-relaxed [&_h1]:text-lg [&_h1]:font-bold [&_h2]:text-base [&_h2]:font-bold [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--gold)] [&_blockquote]:pl-3 [&_blockquote]:text-[var(--ink-soft)]"
+                  className="prose prose-sm max-w-none min-h-0 flex-1 overflow-y-auto p-5 text-[13.5px] leading-relaxed [&_h1]:text-lg [&_h1]:font-bold [&_h2]:text-base [&_h2]:font-bold [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--gold)] [&_blockquote]:pl-3 [&_blockquote]:text-[var(--ink-soft)]"
                   dangerouslySetInnerHTML={{ __html: markdownToSafeHtml(pane.content) }}
                 />
               ) : (
@@ -540,7 +540,7 @@ export function OfficeStage({
                       scheduleSermonSave(pane.linkedSermonId, nextVal);
                     }
                   }}
-                  className="flex-1 resize-none border-0 bg-transparent p-4 font-serif text-[14px] leading-relaxed text-[var(--ink)] outline-none"
+                  className="min-h-0 flex-1 resize-none border-0 bg-transparent p-4 font-serif text-[14px] leading-relaxed text-[var(--ink)] outline-none"
                 />
               )}
             </section>
