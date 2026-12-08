@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" role="img" aria-label="에스겔 환상 성전 평면도 (겔 40~47장)">
+  <title>에스겔 환상 성전 평면도 (겔 40~47장)</title>
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#263746"/>
+    </marker>
+    <marker id="arrow-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#3D7296"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#B87555"/>
+    </marker>
+    <pattern id="hatch-stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#A9A18D" stroke-width="0.9" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Ivory Background (Kit §8-3) -->
+  <rect x="0" y="0" width="1000" height="760" fill="#F5F2EA"/>
+
+  <!-- Subtle outer drawing border -->
+  <rect x="14" y="14" width="972" height="732" fill="none" stroke="#D8D1C0" stroke-width="1"/>
+
+  <!-- Header Title Block -->
+  <g font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <text x="34" y="46" font-size="20" font-weight="700" fill="#263746">에스겔 환상 성전 평면도</text>
+    <text x="242" y="46" font-size="13" font-weight="500" fill="#B87555">에스겔 40~47장</text>
+    <text x="34" y="67" font-size="11.5" fill="#5A5446">전체 구역 500×500 긴 규빗 (약 260×260m) · 1장대 = 6긴 규빗 (1긴 규빗 ≈ 52cm, 겔 40:5)</text>
+  </g>
+
+  <!-- Compass Rose (Top Right) -->
+  <g transform="translate(918, 66)" font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <circle cx="0" cy="0" r="24" fill="#EFE9DA" stroke="#A9A18D" stroke-width="1"/>
+    <line x1="0" y1="-19" x2="0" y2="19" stroke="#263746" stroke-width="1.2"/>
+    <line x1="-19" y1="0" x2="19" y2="0" stroke="#263746" stroke-width="1.2"/>
+    <polygon points="0,-20 -3.5,-10 3.5,-10" fill="#263746"/>
+    <polygon points="20,0 10,-3.5 10,3.5" fill="#B87555"/>
+    <text x="0" y="-28" font-size="10.5" font-weight="600" fill="#263746" text-anchor="middle">북</text>
+    <text x="0" y="36" font-size="10.5" fill="#5A5446" text-anchor="middle">남</text>
+    <text x="32" y="4" font-size="10.5" font-weight="700" fill="#B87555" text-anchor="middle">동</text>
+    <text x="-32" y="4" font-size="10.5" fill="#5A5446" text-anchor="middle">서</text>
+  </g>
+
+  <!-- ==================== MAIN TEMPLE COMPLEX (500x500 cubits = 530x530 px) ==================== -->
+  <!-- Scale: 1.06 px = 1 cubit; Center (Altar) = (470, 395); Outer bounds: x=[205..735], y=[130..660] -->
+
+  <!-- Outer Court Ground Fill -->
+  <rect x="205" y="130" width="530" height="530" fill="#EFEAE0" stroke="#263746" stroke-width="4.5"/>
+
+  <!-- Outer Pavement & 30 Outer Chambers (50 cubits strip along N, E, S walls, Ezk 40:17) -->
+  <!-- Dashed inferred layout for chambers along pavement -->
+  <g fill="#E6DFCF" stroke="#A9A18D" stroke-width="1.1" stroke-dasharray="5 3">
+    <!-- North pavement (west & east of north gate) -->
+    <rect x="255" y="133" width="201" height="44"/>
+    <rect x="484" y="133" width="201" height="44"/>
+    <!-- East pavement (north & south of east gate) -->
+    <rect x="688" y="180" width="44" height="201"/>
+    <rect x="688" y="409" width="44" height="201"/>
+    <!-- South pavement (west & east of south gate) -->
+    <rect x="255" y="613" width="201" height="44"/>
+    <rect x="484" y="613" width="201" height="44"/>
+  </g>
+  <!-- Inferred chamber dividers (30 chambers total along N, E, S) -->
+  <g stroke="#A9A18D" stroke-width="0.9" stroke-dasharray="3 3">
+    <line x1="295" y1="133" x2="295" y2="177"/><line x1="335" y1="133" x2="335" y2="177"/><line x1="375" y1="133" x2="375" y2="177"/><line x1="415" y1="133" x2="415" y2="177"/>
+    <line x1="524" y1="133" x2="524" y2="177"/><line x1="564" y1="133" x2="564" y2="177"/><line x1="604" y1="133" x2="604" y2="177"/><line x1="644" y1="133" x2="644" y2="177"/>
+    <line x1="688" y1="220" x2="732" y2="220"/><line x1="688" y1="260" x2="732" y2="260"/><line x1="688" y1="300" x2="732" y2="300"/><line x1="688" y1="340" x2="732" y2="340"/>
+    <line x1="688" y1="449" x2="732" y2="449"/><line x1="688" y1="489" x2="732" y2="489"/><line x1="688" y1="529" x2="732" y2="529"/><line x1="688" y1="569" x2="732" y2="569"/>
+    <line x1="295" y1="613" x2="295" y2="657"/><line x1="335" y1="613" x2="335" y2="657"/><line x1="375" y1="613" x2="375" y2="657"/><line x1="415" y1="613" x2="415" y2="657"/>
+    <line x1="524" y1="613" x2="524" y2="657"/><line x1="564" y1="613" x2="564" y2="657"/><line x1="604" y1="613" x2="604" y2="657"/><line x1="644" y1="613" x2="644" y2="657"/>
+  </g>
+
+  <!-- Four Corner Kitchens (40x30 cubits = 42x32 px, Ezk 46:21-24) -->
+  <g fill="#E2D9C5" stroke="#263746" stroke-width="1.6">
+    <rect x="208" y="133" width="42" height="32"/>
+    <rect x="690" y="133" width="42" height="32"/>
+    <rect x="208" y="625" width="42" height="32"/>
+    <rect x="690" y="625" width="42" height="32"/>
+  </g>
+  <g font-family="Pretendard, 'Noto Sans KR', sans-serif" font-size="8.5" fill="#263746" text-anchor="middle">
+    <text x="229" y="152">부엌</text>
+    <text x="711" y="152">부엌</text>
+    <text x="229" y="644">부엌</text>
+    <text x="711" y="644">부엌</text>
+  </g>
+
+  <!-- Separate Place / Restricted Sacred Precinct Boundary (Inferred dashed line separating inner complex) -->
+  <rect x="218" y="289" width="358" height="212" fill="none" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="6 4"/>
+
+  <!-- Inner Court Enclosure (100x100 cubits = 106x106 px before the Temple, Ezk 40:47) -->
+  <rect x="417" y="342" width="106" height="106" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+
+  <!-- Priests' Chambers (North & South of the Temple, 100x50 cubits block, Ezk 42:1-14) -->
+  <g fill="#E6DFCF" stroke="#263746" stroke-width="1.5">
+    <rect x="311" y="294" width="100" height="42"/>
+    <rect x="311" y="454" width="100" height="42"/>
+  </g>
+  <g stroke="#A9A18D" stroke-width="1" stroke-dasharray="4 3">
+    <line x1="311" y1="315" x2="411" y2="315"/>
+    <line x1="361" y1="294" x2="361" y2="336"/>
+    <line x1="311" y1="475" x2="411" y2="475"/>
+    <line x1="361" y1="454" x2="361" y2="496"/>
+  </g>
+
+  <!-- Western Building (서편 건물, 70x90 cubits = 74x95 px, Ezk 41:12) -->
+  <rect x="226" y="347.5" width="74" height="95" fill="url(#hatch-stone)" stroke="#263746" stroke-width="1.8"/>
+  <rect x="226" y="347.5" width="74" height="95" fill="#E9E2D2" fill-opacity="0.55" stroke="none"/>
+
+  <!-- ==================== SANCTUARY / TEMPLE HOUSE (100x50 cubits, Ezk 40:48-41:15) ==================== -->
+  <!-- Outer frame of Temple House including 3-story side chambers (x=311..417, y=368.5..421.5) -->
+  <rect x="311" y="368.5" width="106" height="53" fill="#DDD6C4" stroke="#263746" stroke-width="2.2"/>
+  <!-- Inferred side chamber partitions -->
+  <g stroke="#A9A18D" stroke-width="0.8" stroke-dasharray="2 2">
+    <line x1="330" y1="368.5" x2="330" y2="379"/><line x1="350" y1="368.5" x2="350" y2="379"/><line x1="370" y1="368.5" x2="370" y2="379"/><line x1="390" y1="368.5" x2="390" y2="379"/>
+    <line x1="330" y1="411" x2="330" y2="421.5"/><line x1="350" y1="411" x2="350" y2="421.5"/><line x1="370" y1="411" x2="370" y2="421.5"/><line x1="390" y1="411" x2="390" y2="421.5"/>
+  </g>
+
+  <!-- Most Holy Place (지성소/내소, 20x20 cubits = 21.2x21.2 px, Ezk 41:4) — Terracotta Highlight -->
+  <rect x="326" y="384.4" width="22" height="21.2" fill="#B87555" fill-opacity="0.32" stroke="#B87555" stroke-width="2"/>
+  <!-- Holy Place (성소/외소, 40x20 cubits = 42.4x21.2 px, Ezk 41:2) -->
+  <rect x="348" y="384.4" width="43" height="21.2" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+  <!-- Wooden Altar / Table before the LORD (겔 41:22, 3x2 cubits) -->
+  <rect x="352" y="392.5" width="4.5" height="5" fill="#B87555" stroke="#263746" stroke-width="0.8"/>
+  <!-- Porch / Vestibule (현관/낭실, 20x11 cubits, Ezk 40:48-49) -->
+  <rect x="391" y="384.4" width="14" height="21.2" fill="#EFE9DA" stroke="#263746" stroke-width="1.8"/>
+  <!-- Porch Steps (10 steps, Ezk 40:49 LXX / steps) & Two Pillars -->
+  <rect x="405" y="387.5" width="12" height="15" fill="#E6DFCF" stroke="#263746" stroke-width="1.2"/>
+  <line x1="409" y1="387.5" x2="409" y2="402.5" stroke="#A9A18D" stroke-width="0.9"/>
+  <line x1="413" y1="387.5" x2="413" y2="402.5" stroke="#A9A18D" stroke-width="0.9"/>
+  <circle cx="405" cy="386" r="2.2" fill="#263746"/>
+  <circle cx="405" cy="404" r="2.2" fill="#263746"/>
+
+  <!-- ==================== ALTAR OF BURNT OFFERING (번제단, Ezk 43:13-17) ==================== -->
+  <!-- Exact center of inner court (470, 395); 18x18 cubits base = 19x19 px -->
+  <g transform="translate(470, 395)">
+    <rect x="-11" y="-11" width="22" height="22" fill="#B87555" fill-opacity="0.22" stroke="#B87555" stroke-width="2"/>
+    <rect x="-7.5" y="-7.5" width="15" height="15" fill="#B87555" fill-opacity="0.35" stroke="#263746" stroke-width="1.2"/>
+    <rect x="-4" y="-4" width="8" height="8" fill="#B87555" stroke="#263746" stroke-width="1"/>
+    <!-- Steps facing East (겔 43:17) -->
+    <rect x="11" y="-4.5" width="6" height="9" fill="#EFE9DA" stroke="#B87555" stroke-width="1.2"/>
+    <line x1="13" y1="-4.5" x2="13" y2="4.5" stroke="#B87555" stroke-width="0.8"/>
+    <line x1="15" y1="-4.5" x2="15" y2="4.5" stroke="#B87555" stroke-width="0.8"/>
+  </g>
+
+  <!-- ==================== SIX GATES (50x25 cubits each = 53x26.5 px, Ezk 40:6-37) ==================== -->
+  <!-- Reusable gate geometry drawn explicitly for crispness -->
+  <!-- 1. Outer East Gate (x=682..735, y=381.75..408.25) — Terracotta highlight (Glory enters here, Ezk 43:1-4, 44:1-2) -->
+  <g>
+    <rect x="682" y="381.75" width="53" height="26.5" fill="#F5F2EA" stroke="#B87555" stroke-width="2.2"/>
+    <!-- 3 guardrooms north & south -->
+    <rect x="692" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="704" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="716" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="692" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="704" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="716" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <!-- Closed east entrance line (겔 44:2 여호와께서 들어오신 문은 닫아 둘지니라) -->
+    <line x1="735" y1="388" x2="735" y2="402" stroke="#B87555" stroke-width="3.5"/>
+  </g>
+
+  <!-- 2. Outer North Gate (x=456.75..483.25, y=130..183) -->
+  <g>
+    <rect x="456.75" y="130" width="26.5" height="53" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+    <rect x="458.5" y="140" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="152" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="164" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="140" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="152" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="164" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="465" y="128" width="10" height="4" fill="#F5F2EA"/>
+  </g>
+
+  <!-- 3. Outer South Gate (x=456.75..483.25, y=607..660) -->
+  <g>
+    <rect x="456.75" y="607" width="26.5" height="53" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+    <rect x="458.5" y="617" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="629" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="641" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="617" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="629" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="641" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="465" y="658" width="10" height="4" fill="#F5F2EA"/>
+  </g>
+
+  <!-- 4. Inner East Gate (x=523..576, y=381.75..408.25) -->
+  <g>
+    <rect x="523" y="381.75" width="53" height="26.5" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+    <rect x="533" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="545" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="557" y="383.5" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="533" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="545" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="557" y="400" width="8" height="6.5" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+  </g>
+
+  <!-- 5. Inner North Gate (x=456.75..483.25, y=289..342) -->
+  <g>
+    <rect x="456.75" y="289" width="26.5" height="53" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+    <rect x="458.5" y="299" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="311" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="323" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="299" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="311" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="323" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+  </g>
+
+  <!-- 6. Inner South Gate (x=456.75..483.25, y=448..501) -->
+  <g>
+    <rect x="456.75" y="448" width="26.5" height="53" fill="#F5F2EA" stroke="#263746" stroke-width="2"/>
+    <rect x="458.5" y="458" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="470" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="458.5" y="482" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="458" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="470" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+    <rect x="475" y="482" width="6.5" height="8" fill="#E6DFCF" stroke="#263746" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIVER OF LIFE FLOWING EAST (겔 47:1~12) ==================== -->
+  <!-- Flows from under the south side of the Temple threshold, south of the Altar, out south of the East Gate, widening eastward -->
+  <g>
+    <!-- Soft river body expanding eastward -->
+    <path d="M 412 405 C 436 420, 460 426, 488 424 C 538 421, 588 424, 650 424 C 700 424, 725 424, 760 423 C 815 422, 875 418, 956 413 L 956 439 C 875 435, 815 433, 760 431 C 725 430, 700 430, 650 430 C 588 430, 538 428, 488 429 C 458 430, 434 424, 412 408 Z"
+          fill="#6FA3C2" fill-opacity="0.42" stroke="none"/>
+    <!-- Centerline with directional arrows -->
+    <path d="M 412 406.5 C 436 422, 460 427, 488 426.5 C 555 425, 635 427, 735 427 C 805 427, 870 426, 948 426"
+          fill="none" stroke="#3D7296" stroke-width="2" marker-end="url(#arrow-water)"/>
+    <!-- Source dot at Temple threshold south side -->
+    <circle cx="412" cy="406.5" r="3.5" fill="#3D7296" stroke="#F5F2EA" stroke-width="1.2"/>
+    <!-- Flow arrows along river -->
+    <path d="M 608 427 L 626 427" stroke="#3D7296" stroke-width="1.8" marker-end="url(#arrow-water)"/>
+    <path d="M 790 427 L 812 427" stroke="#3D7296" stroke-width="1.8" marker-end="url(#arrow-water)"/>
+    <!-- Trees on both banks (겔 47:7, 12) -->
+    <g fill="#7A9469" fill-opacity="0.55" stroke="#263746" stroke-width="0.9">
+      <circle cx="776" cy="410" r="4.5"/><circle cx="808" cy="408" r="5"/><circle cx="842" cy="406" r="5.5"/><circle cx="878" cy="404" r="5.5"/><circle cx="914" cy="402" r="5"/>
+      <circle cx="782" cy="444" r="4.5"/><circle cx="816" cy="446" r="5"/><circle cx="852" cy="448" r="5.5"/><circle cx="888" cy="450" r="5.5"/><circle cx="924" cy="452" r="5"/>
+    </g>
+  </g>
+
+  <!-- Glory of the LORD entering from the East (겔 43:1~4) — subtle terracotta dashed arrow above East Gate -->
+  <path d="M 818 370 L 744 370" fill="none" stroke="#B87555" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-terra)"/>
+
+  <!-- ==================== DIMENSION LINES ==================== -->
+  <g stroke="#263746" stroke-width="1.1" fill="none" font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <!-- Top Outer Width: 500 cubits -->
+    <line x1="205" y1="106" x2="735" y2="106" marker-start="url(#arrow-navy)" marker-end="url(#arrow-navy)"/>
+    <line x1="205" y1="98" x2="205" y2="124"/>
+    <line x1="735" y1="98" x2="735" y2="124"/>
+    <rect x="408" y="95" width="124" height="20" fill="#F5F2EA"/>
+    <text x="470" y="109" font-size="11.5" font-weight="600" fill="#263746" text-anchor="middle" stroke="none">500규빗 (약 260m)</text>
+
+    <!-- Left Outer Height: 500 cubits -->
+    <line x1="174" y1="130" x2="174" y2="660" marker-start="url(#arrow-navy)" marker-end="url(#arrow-navy)"/>
+    <line x1="166" y1="130" x2="198" y2="130"/>
+    <line x1="166" y1="660" x2="198" y2="660"/>
+    <g transform="translate(160, 395) rotate(-90)">
+      <rect x="-64" y="-11" width="128" height="20" fill="#F5F2EA" stroke="none"/>
+      <text x="0" y="3" font-size="11.5" font-weight="600" fill="#263746" text-anchor="middle" stroke="none">500규빗 (약 260m)</text>
+    </g>
+
+    <!-- Inner Court 100 cubits callout line (south) -->
+    <line x1="417" y1="538" x2="523" y2="538" stroke="#A9A18D" stroke-width="1" marker-start="url(#arrow-navy)" marker-end="url(#arrow-navy)"/>
+    <line x1="417" y1="452" x2="417" y2="544" stroke="#A9A18D" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <line x1="523" y1="452" x2="523" y2="544" stroke="#A9A18D" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <text x="470" y="553" font-size="10" fill="#5A5446" text-anchor="middle" stroke="none">안뜰 100×100규빗</text>
+
+    <!-- Gate-to-Gate 100 cubits callout (east outer court) -->
+    <line x1="576" y1="358" x2="682" y2="358" stroke="#A9A18D" stroke-width="1" marker-start="url(#arrow-navy)" marker-end="url(#arrow-navy)"/>
+    <line x1="576" y1="352" x2="576" y2="378" stroke="#A9A18D" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <line x1="682" y1="352" x2="682" y2="378" stroke="#A9A18D" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <text x="629" y="352" font-size="10" fill="#5A5446" text-anchor="middle" stroke="none">100규빗</text>
+  </g>
+
+  <!-- ==================== LABELS WITH HALOS (Kit §8-3) ==================== -->
+  <g font-family="Pretendard, 'Noto Sans KR', sans-serif" paint-order="stroke" stroke="#F5F2EA" stroke-width="4" stroke-linejoin="round">
+    <!-- Outer Court Labels -->
+    <text x="348" y="226" font-size="12.5" font-weight="600" fill="#263746" text-anchor="middle">바깥뜰</text>
+    <text x="348" y="242" font-size="10" fill="#5A5446" text-anchor="middle">(박석 깔린 땅 · 방 30개)</text>
+    <text x="608" y="226" font-size="11.5" font-weight="500" fill="#5A5446" text-anchor="middle">바깥뜰</text>
+    <text x="608" y="564" font-size="11.5" font-weight="500" fill="#5A5446" text-anchor="middle">바깥뜰</text>
+
+    <!-- Gates Labels -->
+    <text x="470" y="198" font-size="10.5" font-weight="600" fill="#263746" text-anchor="middle">북쪽 바깥 문 (50×25)</text>
+    <text x="470" y="598" font-size="10.5" font-weight="600" fill="#263746" text-anchor="middle">남쪽 바깥 문 (50×25)</text>
+    <text x="470" y="280" font-size="10" font-weight="600" fill="#263746" text-anchor="middle">안뜰 북문</text>
+    <text x="470" y="516" font-size="10" font-weight="600" fill="#263746" text-anchor="middle">안뜰 남문</text>
+    <text x="550" y="374" font-size="10" font-weight="600" fill="#263746" text-anchor="middle">안뜰 동문</text>
+
+    <!-- East Outer Gate & Glory Callout -->
+    <text x="748" y="365" font-size="10.5" font-weight="700" fill="#B87555" text-anchor="start">여호와의 영광 진입 (겔 43:1~4)</text>
+    <text x="748" y="392" font-size="11" font-weight="700" fill="#B87555" text-anchor="start">동쪽 바깥 문 (50×25)</text>
+    <text x="748" y="406" font-size="9.5" fill="#5A5446" text-anchor="start">닫아 둔 문 (겔 44:1~2)</text>
+
+    <!-- Priests' Chambers -->
+    <text x="361" y="319" font-size="9.5" font-weight="600" fill="#263746" text-anchor="middle">제사장의 거룩한 방</text>
+    <text x="361" y="479" font-size="9.5" font-weight="600" fill="#263746" text-anchor="middle">제사장의 거룩한 방</text>
+
+    <!-- Western Building -->
+    <text x="263" y="391" font-size="10.5" font-weight="600" fill="#263746" text-anchor="middle">서편 건물</text>
+    <text x="263" y="406" font-size="9.5" fill="#5A5446" text-anchor="middle">(70×90규빗)</text>
+
+    <!-- Altar Label -->
+    <text x="470" y="376" font-size="11" font-weight="700" fill="#B87555" text-anchor="middle">번제단</text>
+    <text x="470" y="418" font-size="9" fill="#5A5446" text-anchor="middle">(18×18 · 안뜰 중앙)</text>
+
+    <!-- Temple Interior Callouts (with leader lines below/above to prevent crowding) -->
+    <text x="368" y="399" font-size="10" font-weight="700" fill="#263746" text-anchor="middle">성소</text>
+  </g>
+
+  <!-- Leader Lines for Sanctuary Details (Left & Bottom-Left clear area) -->
+  <g font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <!-- Most Holy Place callout -->
+    <polyline points="337,384 337,356 142,356" fill="none" stroke="#B87555" stroke-width="1.2"/>
+    <circle cx="337" cy="384" r="2.2" fill="#B87555"/>
+    <text x="136" y="352" font-size="11.5" font-weight="700" fill="#B87555" text-anchor="end">지성소 (내소)</text>
+    <text x="136" y="367" font-size="10" fill="#5A5446" text-anchor="end">20×20규빗 (겔 41:4)</text>
+
+    <!-- Holy Place callout -->
+    <polyline points="370,384 370,265 142,265" fill="none" stroke="#263746" stroke-width="1.1"/>
+    <circle cx="370" cy="384" r="2.2" fill="#263746"/>
+    <text x="136" y="261" font-size="11.5" font-weight="600" fill="#263746" text-anchor="end">성소 (외소)</text>
+    <text x="136" y="276" font-size="10" fill="#5A5446" text-anchor="end">40×20규빗 (겔 41:2)</text>
+
+    <!-- Side Chambers & Porch callout -->
+    <polyline points="398,406 398,530 142,530" fill="none" stroke="#263746" stroke-width="1.1"/>
+    <circle cx="398" cy="406" r="2.2" fill="#263746"/>
+    <text x="136" y="526" font-size="11" font-weight="600" fill="#263746" text-anchor="end">현관(20×11) · 3층 골방</text>
+    <text x="136" y="541" font-size="10" fill="#5A5446" text-anchor="end">성전 본체 전체 100×50</text>
+  </g>
+
+  <!-- River of Life Callout Box (Right Side) -->
+  <g font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <text x="854" y="476" font-size="11.5" font-weight="700" fill="#3D7296" text-anchor="middle">생명수의 강 (겔 47:1~12)</text>
+    <text x="854" y="492" font-size="10" fill="#5A5446" text-anchor="middle">성전 문지방 남쪽 → 동쪽 아라바·사해로</text>
+    <text x="854" y="507" font-size="9.5" fill="#5A5446" text-anchor="middle">발목 → 무릎 → 허리 → 헤엄칠 물</text>
+    <text x="854" y="522" font-size="9.5" fill="#5A5446" text-anchor="middle">강 좌우의 실과·약재료 나무</text>
+  </g>
+
+  <!-- Specifications & Key Dimensions Card (Top Right below compass) -->
+  <g transform="translate(758, 130)" font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <rect x="0" y="0" width="210" height="196" rx="4" fill="#EFE9DA" stroke="#C9C0AA" stroke-width="1"/>
+    <text x="12" y="22" font-size="11.5" font-weight="700" fill="#263746">주요 기록 치수 (긴 규빗)</text>
+    <line x1="12" y1="30" x2="198" y2="30" stroke="#C9C0AA" stroke-width="0.9"/>
+    <text x="12" y="48" font-size="10" fill="#263746">• 전체 바깥뜰: <tspan font-weight="600">500 × 500</tspan></text>
+    <text x="12" y="65" font-size="10" fill="#263746">• 바깥·안뜰 문(6): <tspan font-weight="600">50 × 25</tspan></text>
+    <text x="12" y="82" font-size="10" fill="#263746">• 안뜰(제단 앞): <tspan font-weight="600">100 × 100</tspan></text>
+    <text x="12" y="99" font-size="10" fill="#263746">• 성전 본체 외곽: <tspan font-weight="600">100 × 50</tspan></text>
+    <text x="12" y="116" font-size="10" fill="#263746">• 성소(외소): <tspan font-weight="600">40 × 20</tspan></text>
+    <text x="12" y="133" font-size="10" fill="#B87555" font-weight="600">• 지성소(내소): 20 × 20</text>
+    <text x="12" y="150" font-size="10" fill="#263746">• 서편 건물: <tspan font-weight="600">70 × 90</tspan></text>
+    <text x="12" y="167" font-size="10" fill="#263746">• 네 모퉁이 부엌: <tspan font-weight="600">40 × 30</tspan></text>
+    <text x="12" y="185" font-size="9.5" fill="#5A5446">※ 1긴 규빗 = 팔꿈치+손바닥 ≈ 52cm</text>
+  </g>
+
+  <!-- ==================== FOOTER: LEGEND & SCALE BAR ==================== -->
+  <g transform="translate(34, 692)" font-family="Pretendard, 'Noto Sans KR', sans-serif">
+    <!-- Legend items -->
+    <line x1="0" y1="10" x2="26" y2="10" stroke="#263746" stroke-width="2.5"/>
+    <text x="34" y="14" font-size="10.5" fill="#263746">본문 치수 기록(실선)</text>
+
+    <line x1="158" y1="10" x2="184" y2="10" stroke="#A9A18D" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="192" y="14" font-size="10.5" fill="#5A5446">배치·칸막이 추정(점선)</text>
+
+    <rect x="336" y="4" width="16" height="12" fill="#B87555" fill-opacity="0.32" stroke="#B87555" stroke-width="1.6"/>
+    <text x="360" y="14" font-size="10.5" fill="#B87555">핵심 거룩한 구역 (지성소·번제단·동문)</text>
+
+    <line x1="566" y1="10" x2="592" y2="10" stroke="#3D7296" stroke-width="2.2" marker-end="url(#arrow-water)"/>
+    <text x="600" y="14" font-size="10.5" fill="#3D7296">성전 생명수 흐름 (겔 47장)</text>
+
+    <!-- Scale Bar (100 cubits = 106 px) -->
+    <g transform="translate(778, 2)">
+      <rect x="0" y="2" width="53" height="7" fill="#263746" stroke="#263746" stroke-width="1"/>
+      <rect x="53" y="2" width="53" height="7" fill="#F5F2EA" stroke="#263746" stroke-width="1"/>
+      <text x="0" y="24" font-size="9.5" fill="#263746" text-anchor="middle">0</text>
+      <text x="53" y="24" font-size="9.5" fill="#263746" text-anchor="middle">50</text>
+      <text x="106" y="24" font-size="9.5" fill="#263746" text-anchor="middle">100규빗 (≈52m)</text>
+    </g>
+
+    <text x="0" y="38" font-size="9.5" fill="#766F5F">참고: 에스겔 환상 성전은 포로기 이후의 종말론적·신학적 성전 비전으로(interpretation C), 솔로몬 성전과 달리 정방형 대칭과 성결 구분을 강조함.</text>
+  </g>
+</svg>

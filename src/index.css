@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --night: #F5F2EA;
+  --night-2: #F1ECDD;
+  --night-line: #E3DDCD;
+  --navy: #263746;
+  --navy-soft: #334759;
+  --paper: #FBF8F0;
+  --card: #FFFFFF;
+  --ink: #2C333B;
+  --ink-soft: #6E695C;
+  --line: #E3DDCD;
+  --line-soft: #ECE7D9;
+  --gold: #B87555;
+  --gold-soft: #F4EBE0;
+  --blue: #658AA6;
+  --blue-soft: #E7EDF2;
+  --danger: #B4302A;
+  --danger-soft: #FCECEC;
+  --hist: #6D8B78;
+  --geo: #658AA6;
+  --person: #B18C55;
+  --theo: #927DA7;
+  --stone: #A9A18D;
+  --sans: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  --serif: "Noto Serif KR", "나눔명조", "Nanum Myeongjo", Georgia, serif;
+  --bodyfont: var(--serif);
+  --heb: "Noto Serif Hebrew", "Ezra SIL", "SBL Hebrew", "Times New Roman", serif;
+  --grk: "Noto Serif", "Galatia SIL", "SBL Greek", "Times New Roman", serif;
+  --shadow: 0 12px 32px rgba(38, 55, 70, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--night);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Bible verse text formatting */
+.font-body-dynamic {
+  font-family: var(--bodyfont);
+}
+
+.font-heb {
+  font-family: var(--heb);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.font-grk {
+  font-family: var(--grk);
+}
+
+.vrow-cur::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.mapwrap svg text {
+  paint-order: stroke;
+  stroke: #F5F2EA;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

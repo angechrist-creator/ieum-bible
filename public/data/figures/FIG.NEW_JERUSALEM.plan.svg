@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720" role="img" aria-label="새 예루살렘 개념 평면도 (계 21:12~22:2)">
+  <title>새 예루살렘 개념 평면도 — 상징 치수 개념도 (계 21:12~22:2)</title>
+  <defs>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#263746"/>
+    </marker>
+    <marker id="arrow-river" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#658AA6"/>
+    </marker>
+    <pattern id="gold-street" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#C9A85C" fill-opacity="0.16"/>
+      <path d="M0 16 L16 0" stroke="#C9A85C" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Ivory Background -->
+  <rect x="0" y="0" width="900" height="720" fill="#F5F2EA"/>
+
+  <!-- Header Title & Conceptual Notice -->
+  <g id="header">
+    <text x="36" y="40" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#263746">새 예루살렘 개념 평면도 (계 21:12~22:2)</text>
+    <text x="36" y="61" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="12.5" fill="#5A5446">상징 치수 개념도(비축척) · 정육면체(지성소 확장) 상징 · 신뢰도: 본문 A / 해석 C</text>
+    <rect x="698" y="22" width="166" height="28" rx="6" fill="#263746"/>
+    <text x="781" y="40.5" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="600" fill="#F5F2EA" text-anchor="middle">상징 개념도 · 해석 축 C</text>
+    <line x1="36" y1="74" x2="864" y2="74" stroke="#D8D1C0" stroke-width="1"/>
+  </g>
+
+  <!-- Main Square City Plan (Center at x=340, y=380; outer square 400x400 -> [140..540] x [180..580]) -->
+  <g id="city-structure">
+    <!-- Outer 12-Foundation Band (12 기초석 · 12 사도의 이름, 계 21:14, 19-20) -->
+    <rect x="132" y="172" width="416" height="416" rx="4" fill="#EDE7D5" stroke="#263746" stroke-width="2"/>
+
+    <!-- 12 Foundation Stone Markers along the perimeter (3 per side corners/segments) -->
+    <g id="foundations" stroke="#263746" stroke-width="1.2">
+      <!-- Top (North) 3 foundation stones -->
+      <rect x="148" y="172" width="66" height="10" fill="#6D8B78"/>
+      <rect x="307" y="172" width="66" height="10" fill="#658AA6"/>
+      <rect x="466" y="172" width="66" height="10" fill="#9DBDD3"/>
+      <!-- Right (East) 3 foundation stones -->
+      <rect x="538" y="188" width="10" height="66" fill="#4E7A5F"/>
+      <rect x="538" y="347" width="10" height="66" fill="#B87555"/>
+      <rect x="538" y="506" width="10" height="66" fill="#A8463F"/>
+      <!-- Bottom (South) 3 foundation stones -->
+      <rect x="466" y="578" width="66" height="10" fill="#C9A85C"/>
+      <rect x="307" y="578" width="66" height="10" fill="#7D9E8A"/>
+      <rect x="148" y="578" width="66" height="10" fill="#D4B56A"/>
+      <!-- Left (West) 3 foundation stones -->
+      <rect x="132" y="506" width="10" height="66" fill="#6D8B78"/>
+      <rect x="132" y="347" width="10" height="66" fill="#3F5F8F"/>
+      <rect x="132" y="188" width="10" height="66" fill="#927DA7"/>
+    </g>
+
+    <!-- Jasper Wall (벽옥 성곽 144규빗, 계 21:17-18) -->
+    <rect x="148" y="188" width="384" height="384" fill="#FBF8F0" stroke="#263746" stroke-width="4"/>
+
+    <!-- Pure Gold City Interior (정금 성, 맑은 유리 같음, 계 21:18, 21) -->
+    <rect x="158" y="198" width="364" height="364" fill="#C9A85C" fill-opacity="0.14" stroke="#C9A85C" stroke-width="1.5"/>
+
+    <!-- Cross Golden Streets (정금 길, 개념 배치 = 점선 추정) -->
+    <rect x="316" y="198" width="48" height="364" fill="url(#gold-street)" stroke="#A9A18D" stroke-width="1.1" stroke-dasharray="5 3"/>
+    <rect x="158" y="356" width="364" height="48" fill="url(#gold-street)" stroke="#A9A18D" stroke-width="1.1" stroke-dasharray="5 3"/>
+
+    <!-- River of the Water of Life flowing from the Throne (생명수의 강, 계 22:1) -->
+    <path d="M 340 380 L 340 554" stroke="#9DBDD3" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 340 380 L 340 554" stroke="#658AA6" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+    <path d="M 340 426 L 340 458" stroke="#658AA6" stroke-width="2" marker-end="url(#arrow-river)"/>
+    <path d="M 340 488 L 340 520" stroke="#658AA6" stroke-width="2" marker-end="url(#arrow-river)"/>
+
+    <!-- Tree of Life on both sides of the river (강 좌우편의 생명나무 · 12실과, 계 22:2) -->
+    <g id="trees-of-life">
+      <!-- Left bank trees -->
+      <g transform="translate(302, 434)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="-3" cy="-3" r="2" fill="#B87555"/>
+        <circle cx="4" cy="1" r="2" fill="#B87555"/>
+        <circle cx="-1" cy="4" r="2" fill="#B87555"/>
+      </g>
+      <g transform="translate(302, 476)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="3" cy="-3" r="2" fill="#B87555"/>
+        <circle cx="-4" cy="2" r="2" fill="#B87555"/>
+      </g>
+      <g transform="translate(302, 518)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="-2" cy="-2" r="2" fill="#B87555"/>
+        <circle cx="3" cy="3" r="2" fill="#B87555"/>
+      </g>
+      <!-- Right bank trees -->
+      <g transform="translate(378, 434)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="2" cy="-3" r="2" fill="#B87555"/>
+        <circle cx="-3" cy="2" r="2" fill="#B87555"/>
+      </g>
+      <g transform="translate(378, 476)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="-3" cy="-2" r="2" fill="#B87555"/>
+        <circle cx="4" cy="2" r="2" fill="#B87555"/>
+      </g>
+      <g transform="translate(378, 518)">
+        <circle cx="0" cy="0" r="11" fill="#6D8B78" fill-opacity="0.32" stroke="#263746" stroke-width="1.5"/>
+        <circle cx="3" cy="-2" r="2" fill="#B87555"/>
+        <circle cx="-2" cy="3" r="2" fill="#B87555"/>
+      </g>
+    </g>
+
+    <!-- Central Throne of God and the Lamb (하나님과 어린 양의 보좌 — 성전 없음, 계 21:22, 22:1,3) -->
+    <g id="throne">
+      <circle cx="340" cy="380" r="48" fill="#C9A85C" fill-opacity="0.22" stroke="#C9A85C" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <rect x="304" y="352" width="72" height="56" rx="8" fill="#F5F2EA" stroke="#263746" stroke-width="2.4"/>
+      <rect x="310" y="358" width="60" height="44" rx="5" fill="#C9A85C" fill-opacity="0.38" stroke="#B87555" stroke-width="1.5"/>
+    </g>
+
+    <!-- 12 Pearl Gates (진주 12문: 동·북·남·서 각 3문, 계 21:12-13, 21) -->
+    <g id="gates">
+      <!-- North 3 Gates -->
+      <circle cx="235" cy="188" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="235" cy="188" r="5" fill="#B87555"/>
+      <circle cx="340" cy="188" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="340" cy="188" r="5" fill="#B87555"/>
+      <circle cx="445" cy="188" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="445" cy="188" r="5" fill="#B87555"/>
+
+      <!-- South 3 Gates -->
+      <circle cx="235" cy="572" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="235" cy="572" r="5" fill="#B87555"/>
+      <circle cx="340" cy="572" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="340" cy="572" r="5" fill="#B87555"/>
+      <circle cx="445" cy="572" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="445" cy="572" r="5" fill="#B87555"/>
+
+      <!-- West 3 Gates -->
+      <circle cx="148" cy="275" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="148" cy="275" r="5" fill="#B87555"/>
+      <circle cx="148" cy="380" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="148" cy="380" r="5" fill="#B87555"/>
+      <circle cx="148" cy="485" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="148" cy="485" r="5" fill="#B87555"/>
+
+      <!-- East 3 Gates -->
+      <circle cx="532" cy="275" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="532" cy="275" r="5" fill="#B87555"/>
+      <circle cx="532" cy="380" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="532" cy="380" r="5" fill="#B87555"/>
+      <circle cx="532" cy="485" r="11" fill="#F5F2EA" stroke="#263746" stroke-width="2.2"/>
+      <circle cx="532" cy="485" r="5" fill="#B87555"/>
+    </g>
+
+    <!-- Dimension Lines (12,000 스다디온) -->
+    <g stroke="#263746" stroke-width="1.4" fill="none">
+      <line x1="148" y1="628" x2="532" y2="628" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+      <line x1="148" y1="620" x2="148" y2="636"/>
+      <line x1="532" y1="620" x2="532" y2="636"/>
+
+      <line x1="78" y1="188" x2="78" y2="572" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+      <line x1="70" y1="188" x2="86" y2="188"/>
+      <line x1="70" y1="572" x2="86" y2="572"/>
+    </g>
+  </g>
+
+  <!-- Right Panel: 3D Cube Symbolism Inset + 12 Foundations + Legend -->
+  <g id="side-panel">
+    <!-- Box 1: 12,000 Stadia Cube Symbolism -->
+    <rect x="606" y="102" width="260" height="202" rx="10" fill="#FBF8F0" stroke="#263746" stroke-width="1.5"/>
+    <text x="622" y="126" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700" fill="#263746">정육면체 상징 (지성소의 완성)</text>
+    <text x="622" y="144" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11" fill="#5A5446">장·광·고 각 12,000 스다디온 (계 21:16)</text>
+
+    <!-- Isometric Cube Drawing -->
+    <g transform="translate(658, 162)">
+      <!-- Back dashed edges -->
+      <path d="M 38 0 L 38 66 M 38 66 L 0 88 M 38 66 L 106 66" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+      <!-- Top face -->
+      <polygon points="38,0 106,0 68,22 0,22" fill="#C9A85C" fill-opacity="0.34" stroke="#263746" stroke-width="1.6"/>
+      <!-- Front face -->
+      <polygon points="0,22 68,22 68,88 0,88" fill="#C9A85C" fill-opacity="0.18" stroke="#263746" stroke-width="1.6"/>
+      <!-- Right face -->
+      <polygon points="68,22 106,0 106,66 68,88" fill="#B87555" fill-opacity="0.2" stroke="#263746" stroke-width="1.6"/>
+      <!-- Labels on cube -->
+      <text x="34" y="103" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.5" font-weight="600" fill="#263746" text-anchor="middle">장 12,000</text>
+      <text x="114" y="42" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.5" font-weight="600" fill="#263746">고 12,000</text>
+      <text x="112" y="84" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.5" font-weight="600" fill="#263746">광 12,000</text>
+    </g>
+    <text x="622" y="283" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11" fill="#5A5446">· 솔로몬 성전 지성소(20×20×20)의 우주적 확장</text>
+    <text x="622" y="297" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11" fill="#5A5446">· 12,000 스다디온 ≈ 약 2,220km (12×1,000 완성수)</text>
+
+    <!-- Box 2: 12 Foundation Stones & 12 Apostles -->
+    <rect x="606" y="320" width="260" height="190" rx="10" fill="#FBF8F0" stroke="#263746" stroke-width="1.5"/>
+    <text x="622" y="344" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700" fill="#263746">12 기초석 · 어린 양의 12 사도</text>
+    <text x="622" y="362" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11" fill="#5A5446">계 21:14, 19~20 (대제사장 흉패 12보석 공명)</text>
+    <g font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" fill="#263746">
+      <text x="624" y="384">① 벽옥 (Jasper)</text>
+      <text x="744" y="384">⑦ 황옥 (Chrysolite)</text>
+      <text x="624" y="403">② 남보석 (Sapphire)</text>
+      <text x="744" y="403">⑧ 녹옥 (Beryl)</text>
+      <text x="624" y="422">③ 옥수 (Chalcedony)</text>
+      <text x="744" y="422">⑨ 담황옥 (Topaz)</text>
+      <text x="624" y="441">④ 녹보석 (Emerald)</text>
+      <text x="744" y="441">⑩ 비취옥 (Chrysoprase)</text>
+      <text x="624" y="460">⑤ 홍마노 (Sardonyx)</text>
+      <text x="744" y="460">⑪ 청옥 (Jacinth)</text>
+      <text x="624" y="479">⑥ 홍보석 (Carnelian)</text>
+      <text x="744" y="479">⑫ 자정 (Amethyst)</text>
+    </g>
+    <text x="622" y="500" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.5" fill="#6E5A3A">성곽 두께/높이: 144규빗 (약 64m · 12×12 상징)</text>
+
+    <!-- Box 3: Legend (Recorded vs Inferred) -->
+    <rect x="606" y="526" width="260" height="148" rx="10" fill="#EDE7D5" stroke="#A9A18D" stroke-width="1.3"/>
+    <text x="622" y="548" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#263746">도해 범례 · 기록 vs 추정 구분</text>
+    <line x1="622" y1="566" x2="652" y2="566" stroke="#263746" stroke-width="2.5"/>
+    <text x="660" y="570" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" fill="#263746">실선: 본문 기록 (12문·12기초석·보좌)</text>
+
+    <line x1="622" y1="588" x2="652" y2="588" stroke="#A9A18D" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="660" y="592" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" fill="#5A5446">점선: 개념 배치 추정 (도로·지파별 방위)</text>
+
+    <circle cx="637" cy="610" r="6" fill="#F5F2EA" stroke="#263746" stroke-width="1.8"/>
+    <circle cx="637" cy="610" r="2.6" fill="#B87555"/>
+    <text x="660" y="614" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" fill="#263746">진주 12문 (이스라엘 12지파 이름)</text>
+
+    <circle cx="637" cy="632" r="6" fill="#6D8B78" fill-opacity="0.35" stroke="#263746" stroke-width="1.3"/>
+    <text x="660" y="636" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" fill="#263746">생명나무 (12실과 · 만국 치료 잎사귀)</text>
+
+    <text x="622" y="661" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.5" fill="#5A5446">※ 구약 12지파 + 신약 12사도 = 언약 백성의 완성</text>
+  </g>
+
+  <!-- Labels Overlay Layer (Kit §8-3: <g id="labels"> with #F5F2EA halo) -->
+  <g id="labels" font-family="Pretendard, Noto Sans KR, sans-serif" paint-order="stroke" stroke="#F5F2EA" stroke-linejoin="round">
+    <!-- Four Cardinal Directions & 3 Gates Each -->
+    <text x="340" y="138" font-size="14" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5">북쪽 세 문 (계 21:13)</text>
+    <text x="340" y="156" font-size="11" fill="#5A5446" text-anchor="middle" stroke-width="4">이스라엘 12지파 이름 · 각 문은 한 진주 (21:12, 21)</text>
+
+    <text x="340" y="608" font-size="14" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5">남쪽 세 문 (계 21:13)</text>
+
+    <text x="115" y="380" font-size="13.5" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5" transform="rotate(-90 115 380)">서쪽 세 문 (계 21:13)</text>
+    <text x="572" y="380" font-size="13.5" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5" transform="rotate(90 572 380)">동쪽 세 문 (계 21:13)</text>
+
+    <!-- Dimension Labels -->
+    <text x="340" y="652" font-size="13" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5">12,000 스다디온 (장 · 광 · 고 동일, 약 2,220km 상징)</text>
+    <text x="58" y="380" font-size="12.5" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="5" transform="rotate(-90 58 380)">12,000 스다디온</text>
+
+    <!-- Inside City Labels -->
+    <text x="234" y="238" font-size="12.5" font-weight="700" fill="#6E5A3A" text-anchor="middle" stroke-width="4">정금 성 · 맑은 유리 같음</text>
+    <text x="234" y="254" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">(계 21:18, 21)</text>
+
+    <text x="446" y="238" font-size="12" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="4">성전이 없음</text>
+    <text x="446" y="255" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">전능하신 주 하나님과</text>
+    <text x="446" y="270" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">어린 양이 성전 (21:22)</text>
+
+    <text x="446" y="328" font-size="11.5" font-weight="600" fill="#6E5A3A" text-anchor="middle" stroke-width="4">해와 달의 비췸이 불필요</text>
+    <text x="446" y="343" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">하나님의 영광과 어린 양이 등 (21:23)</text>
+
+    <text x="234" y="330" font-size="11.5" font-weight="600" fill="#263746" text-anchor="middle" stroke-width="4">벽옥 성곽 144규빗</text>
+    <text x="234" y="345" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">12기초석(12사도, 21:14,17)</text>
+
+    <!-- Throne Label -->
+    <text x="340" y="376" font-size="12" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="3.5">하나님과</text>
+    <text x="340" y="393" font-size="12" font-weight="700" fill="#263746" text-anchor="middle" stroke-width="3.5">어린 양의 보좌</text>
+
+    <!-- River & Tree Labels -->
+    <text x="340" y="454" font-size="12" font-weight="700" fill="#2E5470" text-anchor="middle" stroke-width="4.5">생명수의 강</text>
+    <text x="340" y="469" font-size="10" fill="#2E5470" text-anchor="middle" stroke-width="4">(수정 같이 맑음, 22:1)</text>
+
+    <text x="230" y="472" font-size="12" font-weight="700" fill="#3D634B" text-anchor="middle" stroke-width="4.5">생명나무</text>
+    <text x="230" y="488" font-size="10.5" fill="#3D634B" text-anchor="middle" stroke-width="4">강 좌우편 · 12가지 실과</text>
+    <text x="230" y="502" font-size="10.5" fill="#3D634B" text-anchor="middle" stroke-width="4">만국 치료 잎사귀 (22:2)</text>
+
+    <text x="454" y="476" font-size="11.5" font-weight="600" fill="#6E5A3A" text-anchor="middle" stroke-width="4">길 가운데 (정금 큰 길)</text>
+    <text x="454" y="492" font-size="10.5" fill="#5A5446" text-anchor="middle" stroke-width="4">계 21:21 · 22:2</text>
+
+    <!-- Footer Source Citation -->
+    <text x="36" y="700" font-size="11" fill="#8A8272" stroke-width="0">근거: 요한계시록 21:10~22:5 (개역한글) · 비교: 에스겔 47:1~12, 48:30~35 · 이음성경 회차 키트 v4.1 (§8-3, §8-6)</text>
+  </g>
+</svg>

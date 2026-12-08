@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1300 1150" font-family="Pretendard, Noto Sans KR, sans-serif">
+<title>놋바다 단면 (왕상 7:23-26, 대하 4:2-5)</title>
+<rect x="-2000" y="-2000" width="9000" height="9000" fill="#F5F2EA"/>
+<style>.rec{fill:none;stroke:#263746;stroke-width:1.5;vector-effect:non-scaling-stroke;}
+.inf{fill:none;stroke:#A9A18D;stroke-width:1.2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;}
+.inf-fill{fill:#A9A18D;fill-opacity:0.35;stroke:none;}
+.lab{font-size:52px;fill:#263746;paint-order:stroke;stroke:#F5F2EA;stroke-width:8px;stroke-linejoin:round;}
+.ref{font-size:40px;fill:#A9A18D;paint-order:stroke;stroke:#F5F2EA;stroke-width:8px;}
+</style>
+<g id="labels"></g>
+<ellipse cx="350" cy="120" rx="500" ry="60" fill="none" stroke="#263746" stroke-width="1.5"/>
+<path d="M -150 120 Q 350 320 850 120" fill="none" stroke="#263746" stroke-width="1.5"/>
+<rect x="330" y="60" width="40" height="50" fill="#A9744F" fill-opacity="0.5"/>
+<g class="inf">
+<rect x="120" y="470" width="60" height="60" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="inf">
+<rect x="320" y="470" width="60" height="60" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="inf">
+<rect x="520" y="470" width="60" height="60" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="inf">
+<rect x="320" y="400" width="60" height="60" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="lab" x="0" y="90">지름 10 · 고 5 · 둘레 30규빗 — 두께 한 손바닥</text>  <text class="ref" x="0" y="154">왕상 7:23</text>
+<text class="lab" x="60" y="560">받친 소 12마리 (세 마리씩 네 방향) — 형태 추정</text>  <text class="ref" x="60" y="624">왕상 7:25</text>
+<text class="lab" x="0" y="610">용량: 왕상 7:26 '이천 밧' / 대하 4:5 '삼천 밧' — 차이 note</text>
+<g id="scale_bar"><rect x="0" y="580" width="500" height="14" fill="#263746"/><rect x="0" y="580" width="250.0" height="14" fill="#F5F2EA" stroke="#263746" stroke-width="2"/><text class="lab" x="0" y="564">5규빗 ≈ 2.23m (1규빗≈44.5cm)</text></g>
+</g>
+</svg>

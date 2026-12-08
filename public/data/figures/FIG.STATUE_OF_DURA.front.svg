@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 0 900 6550" role="img" aria-label="두라 평지의 금 신상 정면 도해">
+  <!-- IEUM figure_drawing 토큰: 1단위 = 0.01규빗 (100 = 1규빗), viewBox = 실측 -->
+  <defs>
+    <style>
+      .recorded { stroke: #263746; stroke-width: 1.5; vector-effect: non-scaling-stroke; fill: #C9A85C; }
+      .inferred { stroke: #A9A18D; stroke-width: 1.2; stroke-dasharray: 4 3; fill: #A9A18D; fill-opacity: 0.35; vector-effect: non-scaling-stroke; }
+      .scalebar { stroke: #263746; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+      .label { font-family: Pretendard, 'Noto Sans KR', sans-serif; font-size: 110px; fill: #263746; paint-order: stroke; stroke: #F5F2EA; stroke-width: 40px; stroke-linejoin: round; }
+      .label-small { font-size: 85px; }
+    </style>
+  </defs>
+
+  <!-- 신상 본체: 고 6000단위(60규빗) × 광 600단위(6규빗) — 단 3:1 기록 부분 -->
+  <rect class="recorded" x="0" y="200" width="600" height="6000"/>
+
+  <!-- 받침대: 본문 기록 없음 — inferred -->
+  <rect class="inferred" x="-50" y="6200" width="700" height="250"/>
+  <text class="label label-small" x="-140" y="6150">받침대 (기록 없음 — 추정)</text>
+
+  <!-- 사람 비교형: 비교용 — inferred -->
+  <g class="inferred">
+    <circle cx="720" cy="6120" r="45"/>
+    <rect x="690" y="6170" width="60" height="230"/>
+    <rect x="695" y="6400" width="22" height="100"/>
+    <rect x="723" y="6400" width="22" height="100"/>
+  </g>
+  <text class="label label-small" x="640" y="6040">사람 (비교용, 추정)</text>
+
+  <!-- 치수선: 높이 60규빗 -->
+  <line class="scalebar" x1="-120" y1="200" x2="-120" y2="6200"/>
+  <line class="scalebar" x1="-140" y1="200" x2="-100" y2="200"/>
+  <line class="scalebar" x1="-140" y1="6200" x2="-100" y2="6200"/>
+  <text class="label" x="-130" y="3300" transform="rotate(-90 -130 3300)" text-anchor="middle">고 60규빗 (약 26.7m)</text>
+
+  <!-- 치수선: 너비 6규빗 -->
+  <line class="scalebar" x1="0" y1="6480" x2="600" y2="6480"/>
+  <line class="scalebar" x1="0" y1="6460" x2="0" y2="6500"/>
+  <line class="scalebar" x1="600" y1="6460" x2="600" y2="6500"/>
+  <text class="label label-small" x="300" y="6540" text-anchor="middle">광 6규빗 (약 2.67m)</text>
+
+  <!-- 축척 막대: 1규빗 = 100단위 ≈ 44.5cm -->
+  <g>
+    <line class="scalebar" x1="60" y1="60" x2="160" y2="60"/>
+    <line class="scalebar" x1="60" y1="40" x2="60" y2="80"/>
+    <line class="scalebar" x1="160" y1="40" x2="160" y2="80"/>
+    <text class="label label-small" x="180" y="90">1규빗 ≈ 44.5cm</text>
+  </g>
+
+  <!-- 라벨 오버레이 -->
+  <g id="labels">
+    <text class="label" x="0" y="140">금 신상 — 단 3:1 「고는 육십 규빗이요 광은 여섯 규빗」 · 두라 평지(바벨론 도)</text>
+  </g>
+</svg>

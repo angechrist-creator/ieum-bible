@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1300 1150" font-family="Pretendard, Noto Sans KR, sans-serif">
+<title>솔로몬의 번제단 (대하 4:1)</title>
+<rect x="-2000" y="-2000" width="9000" height="9000" fill="#F5F2EA"/>
+<style>.rec{fill:none;stroke:#263746;stroke-width:1.5;vector-effect:non-scaling-stroke;}
+.inf{fill:none;stroke:#A9A18D;stroke-width:1.2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;}
+.inf-fill{fill:#A9A18D;fill-opacity:0.35;stroke:none;}
+.lab{font-size:52px;fill:#263746;paint-order:stroke;stroke:#F5F2EA;stroke-width:8px;stroke-linejoin:round;}
+.ref{font-size:40px;fill:#A9A18D;paint-order:stroke;stroke:#F5F2EA;stroke-width:8px;}
+</style>
+<g id="labels"></g>
+<rect x="80" y="100" width="400" height="200" fill="#A9744F" fill-opacity="1" stroke="#263746" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="70" y="80" width="40" height="40" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+<rect x="450" y="80" width="40" height="40" fill="#A9744F" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+<rect x="70" y="280" width="420" height="20" fill="#A9A18D" fill-opacity="0.35" stroke="#A9A18D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text class="lab" x="80" y="320">장 20 · 광 20 · 고 10규빗 (약 8.9m)</text>  <text class="ref" x="80" y="384">대하 4:1</text>
+<text class="lab" x="60" y="70">뿔 — 본문 기록 없음 (추정)</text>
+<g id="scale_bar"><rect x="80" y="360" width="1000" height="14" fill="#263746"/><rect x="80" y="360" width="500.0" height="14" fill="#F5F2EA" stroke="#263746" stroke-width="2"/><text class="lab" x="80" y="344">10규빗 ≈ 4.45m (1규빗≈44.5cm)</text></g>
+</g>
+</svg>
