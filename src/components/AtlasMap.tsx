@@ -556,8 +556,10 @@ function LeafletCanvas({
   }, [focusKey]);
 
   return (
-    <div className="ieum-leaflet-wrap relative w-full overflow-hidden rounded-xl border border-[var(--line)]">
-      <div ref={containerRef} className={`w-full ${heightClass}`} />
+    <div
+      className={`ieum-leaflet-wrap relative w-full overflow-hidden rounded-xl border border-[var(--line)] ${heightClass}`}
+    >
+      <div ref={containerRef} className="absolute inset-0 h-full w-full" />
     </div>
   );
 }
@@ -847,16 +849,16 @@ export function AtlasMap({ asset, entities, highlightStop }: AtlasMapProps) {
               </button>
             </div>
             <div className="shrink-0">{renderToolbar(true)}</div>
-            <div className="min-h-0 flex-1">
+            <div className="relative flex min-h-0 flex-1 flex-col">
               {viewSvg && hasCustomSvg ? (
-                <div className="h-full overflow-auto rounded-xl border border-[var(--line)] bg-[#F5F2EA]">
+                <div className="min-h-0 flex-1 overflow-auto rounded-xl border border-[var(--line)] bg-[#F5F2EA]">
                   <div className="mapwrap" dangerouslySetInnerHTML={{ __html: cleanSvg }} />
                 </div>
               ) : (
                 <LeafletCanvas
                   geom={geom}
                   layerKey={layerKey}
-                  heightClass="h-full"
+                  heightClass="min-h-0 flex-1"
                   interactiveWheel={true}
                   focusKey={focusKey}
                   fitNonce={fitNonce}
