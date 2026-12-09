@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { BibleStage, getTextOffsetWithin } from './components/BibleStage';
 import { BcvPopover, type BcvAnchorRect } from './components/BcvPopover';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { getPackFor, KnowledgeSheet } from './components/KnowledgeSheet';
+import { getPackFor, IeumSprite, KnowledgeSheet } from './components/KnowledgeSheet';
 import { ModalDialog } from './components/ModalDialog';
 import type { OfficePaneDoc } from './components/OfficeStage';
 import { Rail } from './components/Rail';
@@ -62,7 +62,6 @@ import {
   FONT_OPTIONS,
   parseBCV,
 } from './data/bibleInfo';
-import { packNorm } from './data/ieumPacks';
 import type {
   AppDialog,
   AppMode,
@@ -82,11 +81,9 @@ import {
   deletePersistedFile,
   loadPersistedDataStore,
   loadPersistedMarks,
-  loadPersistedPacks,
   loadPersistedSermons,
   savePersistedFiles,
   savePersistedMarks,
-  savePersistedPacks,
   savePersistedSermons,
   type PersistedBibleRecord,
   type PersistedLexiconRecord,
@@ -94,13 +91,13 @@ import {
 import {
   getBookIdByIndex,
   loadBookPacks,
-  loadPackManifest,
   loadSharedRegistry,
-  type PackManifest,
   type SharedPackRegistry,
   type UnifiedChapterPack,
 } from './utils/packLoader';
 import { idbGetDirHandle, idbPutDirHandle, safeJsonParse, safeStore } from './utils/storage';
+
+const EMPTY_CUSTOM_PACKS: Record<string, IeumPack> = {};
 
 interface ToastState {
   message: string;
@@ -165,43 +162,39 @@ export default function App() {
   const [marks, setMarks] = useState<MarksMap>(() =>
     safeJsonParse<MarksMap>(safeStore.getItem('eummarks'), {})
   );
-  const [customPacks, setCustomPacks] = useState<Record<string, IeumPack>>(() => {
-    const raw = safeJsonParse<Record<string, unknown>>(safeStore.getItem('ieum.packs.v1'), {});
-    const normalized: Record<string, IeumPack> = {};
-    for (const [k, v] of Object.entries(raw)) {
-      normalized[k] = packNorm(v) as IeumPack;
-    }
-    return normalized;
-  });
-
-  // Unified 21-book built-in knowledge pack state (lazy loaded per book)
-  const [packManifest, setPackManifest] = useState<PackManifest | null>(null);
+  // Unified 66-book built-in knowledge pack state (lazy loaded per book)
   const [sharedRegistry, setSharedRegistry] = useState<SharedPackRegistry | null>(null);
   const [loadedUnifiedBooks, setLoadedUnifiedBooks] = useState<
     Record<string, Record<string, UnifiedChapterPack>>
   >({});
+  const loadingBookIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    void loadPackManifest().then((m) => {
-      if (m) setPackManifest(m);
-    });
     void loadSharedRegistry().then((s) => {
       if (s) setSharedRegistry(s);
     });
   }, []);
 
+  const ensureBookPack = useCallback((bookIndex: number) => {
+    const bid = getBookIdByIndex(bookIndex);
+    if (!bid || loadingBookIdsRef.current.has(bid)) return;
+    loadingBookIdsRef.current.add(bid);
+    void loadBookPacks(bid)
+      .then((bookPacks) => {
+        if (!bookPacks) return;
+        setLoadedUnifiedBooks((prev) => (prev[bid] ? prev : { ...prev, [bid]: bookPacks }));
+      })
+      .finally(() => {
+        loadingBookIdsRef.current.delete(bid);
+      });
+  }, []);
+
   useEffect(() => {
     const bid = getBookIdByIndex(pos.b);
-    if (!bid || loadedUnifiedBooks[bid]) return;
-    let active = true;
-    void loadBookPacks(bid).then((bookPacks) => {
-      if (!active || !bookPacks) return;
-      setLoadedUnifiedBooks((prev) => (prev[bid] ? prev : { ...prev, [bid]: bookPacks }));
-    });
-    return () => {
-      active = false;
-    };
-  }, [pos.b, loadedUnifiedBooks]);
+    if (bid && !loadedUnifiedBooks[bid]) {
+      ensureBookPack(pos.b);
+    }
+  }, [pos.b, loadedUnifiedBooks, ensureBookPack]);
 
   const activeUnifiedPack = useMemo<UnifiedChapterPack | null>(() => {
     const bid = getBookIdByIndex(pos.b);
@@ -232,7 +225,6 @@ export default function App() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const directInputRef = useRef<HTMLInputElement>(null);
-  const scodeInputRef = useRef<HTMLInputElement>(null);
   const [dbHydrated, setDbHydrated] = useState(false);
 
   const notify = useCallback((message: string, kind: 'info' | 'warn' = 'info') => {
@@ -263,27 +255,19 @@ export default function App() {
     document.documentElement.style.setProperty('--bodyfont', stack);
   }, [settings.FontName, settings.BodySerif]);
 
-  // Hydrate persisted local PC data (IndexedDB: Bible/Lexicon files, Knowledge Packs, Sermons, Marks, DirHandle)
+  // Hydrate persisted local PC data (IndexedDB: Bible/Lexicon files, Sermons, Marks, DirHandle)
   useEffect(() => {
     let active = true;
     Promise.all([
       loadPersistedDataStore(),
-      loadPersistedPacks(),
       loadPersistedSermons(),
       loadPersistedMarks(),
       idbGetDirHandle(),
     ])
-      .then(([persistedStore, persistedPacks, persistedSermons, persistedMarks, dirHandle]) => {
+      .then(([persistedStore, persistedSermons, persistedMarks, dirHandle]) => {
         if (!active) return;
         if (persistedStore.files.length > 0) {
           setStore(persistedStore);
-        }
-        if (Object.keys(persistedPacks).length > 0) {
-          const normalized: Record<string, IeumPack> = {};
-          for (const [k, v] of Object.entries(persistedPacks)) {
-            normalized[k] = packNorm(v) as IeumPack;
-          }
-          setCustomPacks(normalized);
         }
         if (persistedSermons.length > 0) {
           setSermons(persistedSermons);
@@ -553,7 +537,8 @@ export default function App() {
         const k = e.key.toLowerCase();
         if (k === 'g') {
           e.preventDefault();
-          scodeInputRef.current?.focus();
+          setSearchModeInitial('code');
+          setDrawerTool('search');
           return;
         }
       }
@@ -595,8 +580,8 @@ export default function App() {
   ]);
 
   const activePack = useMemo(
-    () => getPackFor(customPacks, pos.b, pos.c, activeUnifiedPack),
-    [customPacks, pos.b, pos.c, activeUnifiedPack]
+    () => getPackFor(EMPTY_CUSTOM_PACKS, pos.b, pos.c, activeUnifiedPack),
+    [pos.b, pos.c, activeUnifiedPack]
   );
   const currentHasPackData = Boolean(activePack?.units?.[String(pos.v + 1)]);
 
@@ -719,11 +704,11 @@ export default function App() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-[var(--night)] text-[var(--ink)]">
+      <IeumSprite />
       <TopBar
         mode={mode}
         pos={pos}
-        scode={scode}
-        hasPackData={currentHasPackData}
+        showBottomSheet={settings.ShowBottomKnowledgeSheet}
         onSetMode={(m) => {
           setMode(m);
           if (m !== 'bible' && (drawerTool === 'search' || drawerTool === 'extract' || drawerTool === 'data')) {
@@ -750,12 +735,13 @@ export default function App() {
           }
           goto(parsed.book, parsed.chapter, parsed.verse);
         }}
-        onChangeSCode={handleSelectCode}
         onApplyMark={handleApplyMark}
         onClearMarks={handleClearMarks}
-        onOpenSheet={() => setSheetOpen((prev) => !prev)}
+        onToggleBottomSheet={(checked) => {
+          updateSettings({ ShowBottomKnowledgeSheet: checked });
+          setSheetOpen(checked);
+        }}
         directInputRef={directInputRef}
-        scodeInputRef={scodeInputRef}
       />
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -780,12 +766,16 @@ export default function App() {
                 pos={pos}
                 scode={scode}
                 marks={marks}
-                packs={customPacks}
+                packs={EMPTY_CUSTOM_PACKS}
                 unifiedBooks={loadedUnifiedBooks}
+                sharedRegistry={sharedRegistry}
+                onEnsureBookPack={ensureBookPack}
                 onUpdateSettings={updateSettings}
                 onSelectVerse={(b, c, v, openSheetIfData) => {
                   goto(b, c, v);
-                  if (openSheetIfData) setSheetOpen(true);
+                  if (settings.ShowBottomKnowledgeSheet && openSheetIfData) {
+                    setSheetOpen(true);
+                  }
                 }}
                 onSelectCode={handleSelectCode}
                 onJumpRef={(b, c, v) => {
@@ -876,8 +866,6 @@ export default function App() {
                 store={store}
                 settings={settings}
                 pos={pos}
-                customPacks={customPacks}
-                packManifest={packManifest}
                 searchModeInitial={searchModeInitial}
                 onClose={() => setDrawerTool('')}
                 onNavigate={(b, c, v) => {
@@ -979,10 +967,6 @@ export default function App() {
                   setStore({ bible: {}, lexicon: {}, files: [] });
                   notify('본체에 저장된 모든 데이터를 비웠습니다.');
                 }}
-                onSaveCustomPacks={(packs) => {
-                  setCustomPacks(packs);
-                  void savePersistedPacks(packs);
-                }}
                 onOpenBcvPopover={(initial, rect, callback) =>
                   setBcvReq({ initial, rect, onSelect: callback })
                 }
@@ -1007,13 +991,13 @@ export default function App() {
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {currentHasPackData && (
+          {settings.ShowBottomKnowledgeSheet && currentHasPackData && (
             <button
               type="button"
               onClick={() => setSheetOpen((prev) => !prev)}
               className="font-bold text-[var(--gold)] hover:underline"
             >
-              선택 구절 지식 카드 {sheetOpen ? '닫기' : '열기'}
+              하단 배경창 {sheetOpen ? '닫기' : '열기'}
             </button>
           )}
           <span className="hidden sm:inline">단축키 F1 · 검색 F6/F7 · 추출 F8</span>
@@ -1025,7 +1009,7 @@ export default function App() {
         bookIndex={pos.b}
         chapIndex={pos.c}
         verseOneBased={pos.v + 1}
-        packs={customPacks}
+        packs={EMPTY_CUSTOM_PACKS}
         unifiedPack={activeUnifiedPack}
         sharedRegistry={sharedRegistry}
         onClose={() => setSheetOpen(false)}

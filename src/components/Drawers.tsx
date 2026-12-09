@@ -2,8 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Copy,
-  Download,
-  FilePlus2,
   FolderUp,
   RotateCcw,
   Search,
@@ -13,7 +11,6 @@ import {
 import {
   Bibleinfo,
   bcvLabel,
-  BOOK_ID_BY_FULL,
   DEFAULT_SETTINGS,
   displayName,
   findVerses,
@@ -24,22 +21,17 @@ import {
   PTS,
   wrapPTS,
 } from '../data/bibleInfo';
-import { packNorm } from '../data/ieumPacks';
 import type {
   AppDialog,
   AppSettings,
   BiblePos,
   DataStoreState,
   DrawerTool,
-  IeumPack,
   SearchHit,
 } from '../types/bible';
-import { downloadBlob } from '../utils/docParsers';
 import { estimateStorageUsage } from '../utils/localDb';
-import type { PackManifest } from '../utils/packLoader';
 import { importBibleDataFile } from '../utils/sqliteLoader';
 import { hiliteHtml, safeHtml } from '../utils/textRender';
-import { readAllZipFiles } from '../utils/zip';
 import type { BcvAnchorRect } from './BcvPopover';
 
 const BACK_SWATCHES = [
@@ -57,7 +49,6 @@ const DRAWER_TITLES: Record<Exclude<DrawerTool, ''>, string> = {
   search: '성구 · 원어코드 검색',
   extract: '성경절 추출',
   data: '데이터 파일 등록',
-  packs: '자료 팩 업데이트',
   settings: '환경 설정',
   help: '도움말 · 단축키',
 };
@@ -67,8 +58,6 @@ interface DrawersProps {
   store: DataStoreState;
   settings: AppSettings;
   pos: BiblePos;
-  customPacks: Record<string, IeumPack>;
-  packManifest?: PackManifest | null;
   searchModeInitial?: 'word' | 'code';
   onClose: () => void;
   onNavigate: (b: number, c: number, v: number) => void;
@@ -81,7 +70,6 @@ interface DrawersProps {
   onDeleteRegisteredFile: (name: string, table: string) => void;
   onRestoreDemoStore: () => void;
   onClearStore: () => void;
-  onSaveCustomPacks: (packs: Record<string, IeumPack>) => void;
   onOpenBcvPopover: (
     initial: BiblePos,
     rect: BcvAnchorRect,
@@ -96,8 +84,6 @@ export function Drawers({
   store,
   settings,
   pos,
-  customPacks,
-  packManifest,
   searchModeInitial = 'word',
   onClose,
   onNavigate,
@@ -108,7 +94,6 @@ export function Drawers({
   onDeleteRegisteredFile,
   onRestoreDemoStore,
   onClearStore,
-  onSaveCustomPacks,
   onOpenBcvPopover,
   onNotify,
   onDialog,
@@ -158,13 +143,12 @@ export function Drawers({
     null
   );
   const dataInputRef = useRef<HTMLInputElement>(null);
-  const packInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (tool === 'data' || tool === 'packs') {
+    if (tool === 'data') {
       void estimateStorageUsage().then(setStorageInfo);
     }
-  }, [tool, store.files.length, customPacks]);
+  }, [tool, store.files.length]);
 
   useEffect(() => {
     if (allBibleNames.length > 0 && exVersions.every((v) => !allBibleNames.includes(v))) {
@@ -382,85 +366,6 @@ export function Drawers({
     } finally {
       setDataBusy(false);
     }
-  };
-
-  const handlePackFiles = async (fileList: FileList | null) => {
-    if (!fileList || !fileList.length) return;
-    const next = { ...customPacks };
-    let count = 0;
-
-    const addCandidate = (obj: unknown) => {
-      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const raw = obj as any;
-      const scopeBook = raw.book_id || raw.scope?.book_id || String(raw.pack_id || '').match(/^PACK\.([A-Z0-9]{3})\.(\d{3})$/)?.[1];
-      const scopeChap = raw.chapter ?? raw.scope?.chapter ?? (String(raw.pack_id || '').match(/^PACK\.([A-Z0-9]{3})\.(\d{3})$/)?.[2] ? Number(String(raw.pack_id).match(/^PACK\.([A-Z0-9]{3})\.(\d{3})$/)?.[2]) : null);
-      if (scopeBook && scopeChap != null && raw.units && raw.assets) {
-        const patched = { ...raw, book_id: scopeBook, chapter: Number(scopeChap) };
-        const norm = packNorm(patched) as IeumPack;
-        const key = `${norm.book_id}.${norm.chapter}`;
-        next[key] = norm;
-        count++;
-        return;
-      }
-      for (const val of Object.values(raw)) {
-        if (val && typeof val === 'object' && 'units' in val && 'assets' in val) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const v = val as any;
-          const b = v.book_id || v.scope?.book_id;
-          const c = v.chapter ?? v.scope?.chapter;
-          if (!b || c == null) continue;
-          const norm = packNorm({ ...v, book_id: b, chapter: Number(c) }) as IeumPack;
-          const key = `${norm.book_id}.${norm.chapter}`;
-          next[key] = norm;
-          count++;
-        }
-      }
-    };
-
-    for (const file of Array.from(fileList)) {
-      try {
-        if (/\.zip$/i.test(file.name)) {
-          const entries = await readAllZipFiles(await file.arrayBuffer());
-          const td = new TextDecoder();
-          for (const [entryName, bytes] of Object.entries(entries)) {
-            if (/\.json$/i.test(entryName)) {
-              addCandidate(JSON.parse(td.decode(bytes)));
-            }
-          }
-        } else if (/\.json$/i.test(file.name)) {
-          const txt = await file.text();
-          addCandidate(JSON.parse(txt));
-        } else {
-          onNotify(`${file.name}: .json 또는 .zip 파일만 지원합니다.`, 'warn');
-        }
-      } catch (err) {
-        onNotify(
-          `${file.name} 처리 실패: ${err instanceof Error ? err.message : '형식 오류'}`,
-          'warn'
-        );
-      }
-    }
-
-    if (count > 0) {
-      onSaveCustomPacks(next);
-      onNotify(`${count}개의 지식 팩을 등록했습니다.`);
-    } else {
-      onNotify('유효한 이음 지식 팩을 찾지 못했습니다.', 'warn');
-    }
-  };
-
-  const customPackEntries = useMemo(
-    () =>
-      Object.entries(customPacks).sort((a, b) => a[0].localeCompare(b[0])),
-    [customPacks]
-  );
-
-  const reverseBookIdx = (bookId: string): number => {
-    for (const [fullName, id] of Object.entries(BOOK_ID_BY_FULL)) {
-      if (id === bookId) return Bibleinfo.getBookNumberByFull(fullName);
-    }
-    return 0;
   };
 
   if (!tool) return null;
@@ -937,138 +842,7 @@ export function Drawers({
           </div>
         )}
 
-        {/* 4. KNOWLEDGE PACKS */}
-        {tool === 'packs' && (
-          <div className="space-y-3">
-            {packManifest && (
-              <div className="rounded-xl border border-[#4E7A5F]/35 bg-[#F2F7F4] p-3 text-xs space-y-1">
-                <div className="font-bold text-[#2F5E41]">
-                  기본 탑재 통합 지식 팩 ({packManifest.stats.bookCount}권 · {packManifest.stats.chapterCount}장)
-                </div>
-                <p className="text-[11px] leading-relaxed text-[var(--ink)]">
-                  엔티티 {packManifest.stats.canonicalEntities.toLocaleString()}개 단일화 · 공용 지도/계보/도해{' '}
-                  {packManifest.stats.sharedAssets}종 · 축척 SVG 도해 {packManifest.stats.figureSvgs}종 내장 완료
-                </p>
-                <p className="text-[10.5px] text-[var(--ink-soft)]">
-                  권별 지연 로딩 방식으로 필요한 장만 빠르게 불러옵니다. 추가 제작한 신약·소선지서 팩은 아래에 올려 확장할 수 있습니다.
-                </p>
-              </div>
-            )}
-
-            <div
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                handlePackFiles(e.dataTransfer.files);
-              }}
-              onClick={() => packInputRef.current?.click()}
-              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--stone)] bg-[var(--paper)] p-5 text-center transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]/30"
-            >
-              <FilePlus2 className="h-7 w-7 text-[var(--gold)]" />
-              <div className="font-bold text-[var(--navy)]">
-                이음 지식 팩 (.json / .zip) 추가하기
-              </div>
-              <p className="text-[11px] text-[var(--ink-soft)]">
-                등록된 지식 팩은 브라우저에 안전하게 보관됩니다.
-              </p>
-              <input
-                ref={packInputRef}
-                type="file"
-                multiple
-                accept=".json,.zip"
-                className="hidden"
-                onChange={(e) => {
-                  void handlePackFiles(e.target.files);
-                  e.target.value = '';
-                }}
-              />
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const blob = new Blob([JSON.stringify(customPacks, null, 2)], {
-                    type: 'application/json',
-                  });
-                  downloadBlob(blob, 'ieum-custom-packs.json');
-                  onNotify('사용자 팩을 JSON으로 내보냈습니다.');
-                }}
-                disabled={Object.keys(customPacks).length === 0}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-[var(--line)] bg-[var(--paper)] py-1.5 font-semibold text-[var(--navy)] disabled:opacity-40"
-              >
-                <Download className="h-3.5 w-3.5" /> 사용자 팩 백업
-              </button>
-              <button
-                type="button"
-                disabled={Object.keys(customPacks).length === 0}
-                onClick={() =>
-                  onDialog({
-                    kind: 'confirm',
-                    title: '사용자 팩 초기화',
-                    message: '추가 등록한 사용자 지식 팩을 모두 삭제하고 기본 팩만 남길까요?',
-                    onConfirm: () => {
-                      onSaveCustomPacks({});
-                      onNotify('사용자 팩을 초기화했습니다.');
-                    },
-                  })
-                }
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--danger)]/40 bg-[var(--danger-soft)] px-3 py-1.5 font-semibold text-[var(--danger)] disabled:opacity-40"
-              >
-                초기화
-              </button>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="font-bold text-[var(--navy)]">
-                추가 등록된 지식 팩 ({customPackEntries.length}장)
-              </div>
-              {customPackEntries.length === 0 ? (
-                <p className="rounded-lg border border-[var(--line-soft)] bg-[var(--paper)] px-3 py-5 text-center text-[11.5px] text-[var(--ink-soft)]">
-                  추가 등록된 사용자 지식 팩이 없습니다.
-                </p>
-              ) : (
-                customPackEntries.map(([key, pk]) => (
-                  <div
-                    key={key}
-                    className="flex items-center justify-between rounded-lg border border-[var(--line-soft)] bg-[var(--paper)] px-3 py-2"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(reverseBookIdx(pk.book_id), pk.chapter - 1, 0)}
-                      className="min-w-0 text-left hover:underline"
-                    >
-                      <div className="font-semibold text-[var(--navy)]">
-                        {key}{' '}
-                        <span className="ml-1 rounded bg-[var(--gold-soft)] px-1.5 py-0.2 text-[10px] font-bold text-[var(--gold)]">
-                          사용자
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-[var(--ink-soft)] tabular-nums">
-                        절 단락 {Object.keys(pk.units || {}).length}개 · 자료 카드{' '}
-                        {Object.keys(pk.assets || {}).length}개
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const copy = { ...customPacks };
-                        delete copy[key];
-                        onSaveCustomPacks(copy);
-                      }}
-                      title="삭제"
-                      className="rounded p-1 text-[var(--ink-soft)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* 5. SETTINGS */}
+        {/* 4. SETTINGS */}
         {tool === 'settings' && (
           <div className="space-y-4">
             <section className="space-y-2 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3">
@@ -1315,7 +1089,7 @@ export function Drawers({
                 </tr>
                 <tr>
                   <td className="px-2.5 py-1.5">성구 · 원어코드 검색</td>
-                  <td className="px-2.5 py-1.5 font-mono">F6 / F7</td>
+                  <td className="px-2.5 py-1.5 font-mono">F6 / F7 (Ctrl+G)</td>
                 </tr>
                 <tr>
                   <td className="px-2.5 py-1.5">성경절 추출</td>
@@ -1324,10 +1098,6 @@ export function Drawers({
                 <tr>
                   <td className="px-2.5 py-1.5">환경 설정</td>
                   <td className="px-2.5 py-1.5 font-mono">F11</td>
-                </tr>
-                <tr>
-                  <td className="px-2.5 py-1.5">원어코드 입력</td>
-                  <td className="px-2.5 py-1.5 font-mono">Ctrl+G 후 Enter</td>
                 </tr>
                 <tr>
                   <td className="px-2.5 py-1.5">2~4열 표시 토글</td>

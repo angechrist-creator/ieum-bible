@@ -122,12 +122,13 @@ export const BOOK_ID_BY_FULL: Record<string, string> = {
 };
 
 export const PTS = ['[없음]', '“”', '‘’', '『』', '「」', '()', '<>', '〈〉', '[]', '〔〕', '【】', '{}'];
-export const KINDS: PaneKind[] = ['성경역본', '성경주석', '코드역본', '원어사전'];
+export const KINDS: PaneKind[] = ['성경역본', '성경주석', '코드역본', '원어사전', '성경배경'];
 export const KIND_EXT: Record<PaneKind, string> = {
   성경역본: 'bdb',
   성경주석: 'cdb',
   코드역본: 'sdb',
   원어사전: 'dct',
+  성경배경: '',
 };
 export const EXT_KIND: Record<string, PaneKind> = {
   bdb: '성경역본',
@@ -236,6 +237,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   bSearchBookNameAbbr: true,
   bExtractCCBNewLine: true,
   SearchBCVFront: true,
+  ShowBottomKnowledgeSheet: false,
 };
 
 export function parseBCV(
@@ -311,6 +313,7 @@ export function bcvLabel(
 }
 
 export function getStoreNames(store: DataStoreState, kind: PaneKind): string[] {
+  if (kind === '성경배경') return [];
   if (kind === '원어사전') return Object.keys(store.lexicon);
   const ext = KIND_EXT[kind];
   return Object.keys(store.bible).filter((n) => store.bible[n].ext === ext);

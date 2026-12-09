@@ -83,7 +83,7 @@ const ICON_ALIAS: Record<string, string> = {
   'ic-jubilee': 'ic-horn',
 };
 
-function IeumSprite() {
+export function IeumSprite() {
   return (
     <svg id="ieum-sprite" className="hidden" aria-hidden="true">
       <symbol id="ic-light" viewBox="0 0 48 48">
@@ -317,12 +317,26 @@ export function getPackFor(
   );
 }
 
+const EMPTY_PACKS: Record<string, IeumPack> = {};
+
+export interface KnowledgePanelProps {
+  bookIndex: number;
+  chapIndex: number;
+  verseOneBased: number;
+  packs?: Record<string, IeumPack>;
+  unifiedPack?: UnifiedChapterPack | null;
+  sharedRegistry?: SharedPackRegistry | null;
+  isLoading?: boolean;
+  compact?: boolean;
+  onClose?: () => void;
+}
+
 interface KnowledgeSheetProps {
   open: boolean;
   bookIndex: number;
   chapIndex: number;
   verseOneBased: number;
-  packs: Record<string, IeumPack>;
+  packs?: Record<string, IeumPack>;
   unifiedPack?: UnifiedChapterPack | null;
   sharedRegistry?: SharedPackRegistry | null;
   onClose: () => void;
@@ -332,16 +346,17 @@ type CardEntry =
   | { kind: 'asset'; tab: string; asset: UnifiedAsset }
   | { kind: 'entity'; tab: string; entity: UnifiedEntity };
 
-export function KnowledgeSheet({
-  open,
+export function KnowledgePanel({
   bookIndex,
   chapIndex,
   verseOneBased,
-  packs,
+  packs = EMPTY_PACKS,
   unifiedPack,
   sharedRegistry,
+  isLoading = false,
+  compact = false,
   onClose,
-}: KnowledgeSheetProps) {
+}: KnowledgePanelProps) {
   const pack = useMemo(
     () => getPackFor(packs, bookIndex, chapIndex, unifiedPack),
     [packs, bookIndex, chapIndex, unifiedPack]
@@ -425,8 +440,23 @@ export function KnowledgeSheet({
     }
   }, [order, activeTab, verseOneBased, bookIndex, chapIndex]);
 
-  if (!open || !pack || !unit) {
-    return <IeumSprite />;
+  if (!pack || !unit) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 p-6 text-center text-xs text-[var(--ink-soft)]">
+        {isLoading ? (
+          <p className="font-semibold text-[var(--gold)]">
+            {Bibleinfo.getFullBookName(bookIndex)} {chapIndex + 1}장 성경배경 자료를 불러오는 중...
+          </p>
+        ) : (
+          <>
+            <p className="font-semibold text-[var(--navy)]">
+              {Bibleinfo.getFullBookName(bookIndex)} {chapIndex + 1}장 {verseOneBased}절
+            </p>
+            <p>이 절에 등록된 성경배경 자료가 없습니다.</p>
+          </>
+        )}
+      </div>
+    );
   }
 
   const currentTab = order.includes(activeTab) ? activeTab : order[0] || '';
@@ -837,28 +867,21 @@ export function KnowledgeSheet({
   };
 
   return (
-    <>
-      <IeumSprite />
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div
-        className="fixed inset-0 z-30 bg-[rgba(38,55,70,0.35)] backdrop-blur-[1px]"
-        onClick={onClose}
-      />
-      <aside
-        role="dialog"
-        aria-modal="false"
-        aria-label="선택 구절 정보"
-        className="fixed bottom-0 left-0 right-0 z-40 mx-auto flex max-h-[72vh] max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl"
+        className={`flex shrink-0 items-center justify-between gap-2.5 border-b border-[var(--line-soft)] bg-[var(--paper)] ${
+          compact ? 'px-3 py-2' : 'px-4 py-2.5'
+        }`}
       >
-        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-[var(--line)]" />
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--line-soft)] px-4 py-2.5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <h3 className="truncate text-sm font-bold text-[var(--navy)]">
-              {Bibleinfo.getFullBookName(bookIndex)} {chapIndex + 1}장 {verseOneBased}절 — {unit[0]}
-            </h3>
-            <span className="shrink-0 rounded bg-[var(--night-2)] px-2 py-0.5 text-[11px] font-mono font-semibold text-[var(--ink-soft)] tabular-nums">
-              {pack.pack_id.replace('PACK.', '')}.{verseOneBased}
-            </span>
-          </div>
+        <div className="flex min-w-0 items-center gap-2">
+          <h3 className={`truncate font-bold text-[var(--navy)] ${compact ? 'text-[13px]' : 'text-sm'}`}>
+            {Bibleinfo.getFullBookName(bookIndex)} {chapIndex + 1}장 {verseOneBased}절 — {unit[0]}
+          </h3>
+          <span className="shrink-0 rounded bg-[var(--night-2)] px-1.5 py-0.5 text-[10.5px] font-mono font-semibold text-[var(--ink-soft)] tabular-nums">
+            {pack.pack_id.replace('PACK.', '')}.{verseOneBased}
+          </span>
+        </div>
+        {onClose && (
           <button
             type="button"
             onClick={onClose}
@@ -866,131 +889,186 @@ export function KnowledgeSheet({
           >
             <X className="h-3.5 w-3.5" /> 닫기
           </button>
-        </div>
+        )}
+      </div>
 
-        <nav className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-[var(--line-soft)] bg-[var(--night)] px-4 py-2">
-          {order.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveTab(cat)}
-              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                currentTab === cat
-                  ? 'bg-[var(--navy)] text-white'
-                  : 'text-[var(--ink-soft)] hover:bg-[var(--card)] hover:text-[var(--ink)]'
+      <nav
+        className={`flex shrink-0 items-center gap-1 overflow-x-auto border-b border-[var(--line-soft)] bg-[var(--night)] ${
+          compact ? 'px-3 py-1.5' : 'px-4 py-2'
+        }`}
+      >
+        {order.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setActiveTab(cat)}
+            className={`shrink-0 whitespace-nowrap rounded-lg font-semibold transition-colors ${
+              compact ? 'px-2.5 py-1 text-[11.5px]' : 'px-3 py-1.5 text-xs'
+            } ${
+              currentTab === cat
+                ? 'bg-[var(--navy)] text-white'
+                : 'text-[var(--ink-soft)] hover:bg-[var(--card)] hover:text-[var(--ink)]'
+            }`}
+          >
+            {cat}{' '}
+            <span className={currentTab === cat ? 'text-white/75' : 'text-[var(--ink-soft)]/70'}>
+              {groups[cat]?.length || 0}
+            </span>
+          </button>
+        ))}
+      </nav>
+
+      <div className={`min-h-0 flex-1 overflow-y-auto ${compact ? 'p-3 space-y-2.5' : 'p-4 space-y-3'}`}>
+        {activeEntries.length === 0 ? (
+          <p className="py-6 text-center text-sm text-[var(--ink-soft)]">
+            이 단락에는 등록된 자료 카드가 없습니다.
+          </p>
+        ) : (() => {
+          // Smart Map Grouping: when 지도·경로 tab has 4+ locator maps, show overview/routes first + compact locator pill selector
+          const isDenseMapTab =
+            currentTab === '지도·경로' &&
+            activeEntries.filter((e) => e.kind === 'asset' && e.asset.subtype === 'locator').length >= 4;
+
+          const renderAssetCard = (entry: Extract<CardEntry, { kind: 'asset' }>, key: string) => (
+            <article
+              key={key}
+              className={`rounded-xl border border-[var(--line)] bg-[var(--card)] shadow-xs ${
+                compact ? 'p-3' : 'p-4'
               }`}
             >
-              {cat}{' '}
-              <span className={currentTab === cat ? 'text-white/75' : 'text-[var(--ink-soft)]/70'}>
-                {groups[cat]?.length || 0}
-              </span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-3">
-          {activeEntries.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[var(--ink-soft)]">
-              이 단락에는 등록된 자료 카드가 없습니다.
-            </p>
-          ) : (() => {
-            // Smart Map Grouping: when 지도·경로 tab has 4+ locator maps, show overview/routes first + compact locator pill selector
-            const isDenseMapTab =
-              currentTab === '지도·경로' &&
-              activeEntries.filter((e) => e.kind === 'asset' && e.asset.subtype === 'locator').length >= 4;
-
-            const renderAssetCard = (entry: Extract<CardEntry, { kind: 'asset' }>, key: string) => (
-              <article
-                key={key}
-                className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-4 shadow-xs"
-              >
-                <div className="mb-3 flex items-center justify-between gap-3 border-b border-[var(--line-soft)] pb-2.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: CAT_COLOR[entry.tab] || '#A9A18D' }}
-                    />
-                    <h4 className="truncate text-[14px] font-bold text-[var(--navy)]">
-                      {entry.asset.title}
-                    </h4>
-                  </div>
-                  {renderConfChip(entry.asset.confidence || entry.asset.conf)}
+              <div className="mb-3 flex items-center justify-between gap-3 border-b border-[var(--line-soft)] pb-2.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: CAT_COLOR[entry.tab] || '#A9A18D' }}
+                  />
+                  <h4 className="truncate text-[14px] font-bold text-[var(--navy)]">
+                    {entry.asset.title}
+                  </h4>
                 </div>
+                {renderConfChip(entry.asset.confidence || entry.asset.conf)}
+              </div>
 
-                {renderAssetBody(entry.asset)}
+              {renderAssetBody(entry.asset)}
 
-                <div className="mt-3 text-[11.5px] text-[var(--ink-soft)]">
-                  신뢰도: {renderConfFoot(entry.asset.confidence || entry.asset.conf)}
-                  {formatRefs(entry.asset.refs) && (
-                    <>
-                      {' · '}
-                      <span className="font-medium text-[var(--blue)]">
-                        관련 구절: {formatRefs(entry.asset.refs)}
-                      </span>
-                    </>
-                  )}
-                  {formatSrc(entry.asset.sources || entry.asset.src) && (
-                    <> · 출처: {formatSrc(entry.asset.sources || entry.asset.src)}</>
-                  )}
-                </div>
-              </article>
+              <div className="mt-3 text-[11.5px] text-[var(--ink-soft)]">
+                신뢰도: {renderConfFoot(entry.asset.confidence || entry.asset.conf)}
+                {formatRefs(entry.asset.refs) && (
+                  <>
+                    {' · '}
+                    <span className="font-medium text-[var(--blue)]">
+                      관련 구절: {formatRefs(entry.asset.refs)}
+                    </span>
+                  </>
+                )}
+                {formatSrc(entry.asset.sources || entry.asset.src) && (
+                  <> · 출처: {formatSrc(entry.asset.sources || entry.asset.src)}</>
+                )}
+              </div>
+            </article>
+          );
+
+          if (isDenseMapTab) {
+            const primaryMaps = activeEntries.filter(
+              (e): e is Extract<CardEntry, { kind: 'asset' }> =>
+                e.kind === 'asset' && e.asset.subtype !== 'locator'
             );
+            const locatorMaps = activeEntries.filter(
+              (e): e is Extract<CardEntry, { kind: 'asset' }> =>
+                e.kind === 'asset' && e.asset.subtype === 'locator'
+            );
+            const activeLoc =
+              locatorMaps.find((l) => l.asset.id === selectedLocatorId) || locatorMaps[0];
 
-            if (isDenseMapTab) {
-              const primaryMaps = activeEntries.filter(
-                (e): e is Extract<CardEntry, { kind: 'asset' }> =>
-                  e.kind === 'asset' && e.asset.subtype !== 'locator'
-              );
-              const locatorMaps = activeEntries.filter(
-                (e): e is Extract<CardEntry, { kind: 'asset' }> =>
-                  e.kind === 'asset' && e.asset.subtype === 'locator'
-              );
-              const activeLoc =
-                locatorMaps.find((l) => l.asset.id === selectedLocatorId) || locatorMaps[0];
-
-              return (
-                <>
-                  {primaryMaps.map((entry, idx) => renderAssetCard(entry, `${entry.asset.id}-${idx}`))}
-                  {locatorMaps.length > 0 && (
-                    <div className="space-y-2.5">
-                      <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">
-                        <div className="mb-2 text-xs font-bold text-[var(--navy)]">
-                          개별 지명 위치도 선택 ({locatorMaps.length}곳)
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {locatorMaps.map((lm) => {
-                            const on = lm.asset.id === activeLoc?.asset.id;
-                            return (
-                              <button
-                                key={lm.asset.id}
-                                type="button"
-                                onClick={() => setSelectedLocatorId(lm.asset.id)}
-                                className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
-                                  on
-                                    ? 'border-[var(--navy)] bg-[var(--navy)] text-white'
-                                    : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--gold)]'
-                                }`}
-                              >
-                                {lm.asset.title.replace(/의 (위치|범위)$/, '')}
-                              </button>
-                            );
-                          })}
-                        </div>
+            return (
+              <>
+                {primaryMaps.map((entry, idx) => renderAssetCard(entry, `${entry.asset.id}-${idx}`))}
+                {locatorMaps.length > 0 && (
+                  <div className="space-y-2.5">
+                    <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">
+                      <div className="mb-2 text-xs font-bold text-[var(--navy)]">
+                        개별 지명 위치도 선택 ({locatorMaps.length}곳)
                       </div>
-                      {activeLoc && renderAssetCard(activeLoc, `loc-${activeLoc.asset.id}`)}
+                      <div className="flex flex-wrap gap-1.5">
+                        {locatorMaps.map((lm) => {
+                          const on = lm.asset.id === activeLoc?.asset.id;
+                          return (
+                            <button
+                              key={lm.asset.id}
+                              type="button"
+                              onClick={() => setSelectedLocatorId(lm.asset.id)}
+                              className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                on
+                                  ? 'border-[var(--navy)] bg-[var(--navy)] text-white'
+                                  : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--gold)]'
+                              }`}
+                            >
+                              {lm.asset.title.replace(/의 (위치|범위)$/, '')}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  )}
-                </>
-              );
-            }
-
-            return activeEntries.map((entry, idx) =>
-              entry.kind === 'entity'
-                ? renderEntityCard(entry.entity)
-                : renderAssetCard(entry, `${entry.asset.id}-${idx}`)
+                    {activeLoc && renderAssetCard(activeLoc, `loc-${activeLoc.asset.id}`)}
+                  </div>
+                )}
+              </>
             );
-          })()}
-        </div>
+          }
+
+          return activeEntries.map((entry, idx) =>
+            entry.kind === 'entity'
+              ? renderEntityCard(entry.entity)
+              : renderAssetCard(entry, `${entry.asset.id}-${idx}`)
+          );
+        })()}
+      </div>
+    </div>
+  );
+}
+
+export function KnowledgeSheet({
+  open,
+  bookIndex,
+  chapIndex,
+  verseOneBased,
+  packs = EMPTY_PACKS,
+  unifiedPack,
+  sharedRegistry,
+  onClose,
+}: KnowledgeSheetProps) {
+  const pack = useMemo(
+    () => getPackFor(packs, bookIndex, chapIndex, unifiedPack),
+    [packs, bookIndex, chapIndex, unifiedPack]
+  );
+  const unit = pack?.units?.[String(verseOneBased)] ?? null;
+
+  if (!open || !pack || !unit) {
+    return null;
+  }
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-30 bg-[rgba(38,55,70,0.35)] backdrop-blur-[1px]"
+        onClick={onClose}
+      />
+      <aside
+        role="dialog"
+        aria-modal="false"
+        aria-label="선택 구절 성경배경 정보"
+        className="fixed bottom-0 left-0 right-0 z-40 mx-auto flex max-h-[72vh] max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl"
+      >
+        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-[var(--line)]" />
+        <KnowledgePanel
+          bookIndex={bookIndex}
+          chapIndex={chapIndex}
+          verseOneBased={verseOneBased}
+          packs={packs}
+          unifiedPack={unifiedPack}
+          sharedRegistry={sharedRegistry}
+          onClose={onClose}
+        />
       </aside>
     </>
   );

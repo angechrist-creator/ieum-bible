@@ -5,7 +5,6 @@ import {
   FileText,
   HelpCircle,
   ListChecks,
-  PackagePlus,
   Scissors,
   Search,
   Settings,
@@ -160,15 +159,6 @@ export function Rail({
       </div>
 
       <div className="flex flex-col items-center gap-1.5 border-t border-[var(--line-soft)] pt-2">
-        <button
-          type="button"
-          onClick={() => toggleTool('packs')}
-          className={btnCls(activeTool === 'packs')}
-          title="이음 지식 팩 업데이트"
-        >
-          <PackagePlus className="h-4 w-4" />
-          <span>자료팩</span>
-        </button>
         <button
           type="button"
           onClick={() => toggleTool('settings')}

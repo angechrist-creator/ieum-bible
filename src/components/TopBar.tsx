@@ -6,7 +6,6 @@ import {
   ChevronsRight,
   Eraser,
   Highlighter,
-  Star,
   Underline,
 } from 'lucide-react';
 import { Bibleinfo } from '../data/bibleInfo';
@@ -32,8 +31,7 @@ const UL_COLORS = [
 interface TopBarProps {
   mode: AppMode;
   pos: BiblePos;
-  scode: string;
-  hasPackData: boolean;
+  showBottomSheet: boolean;
   onSetMode: (m: AppMode) => void;
   onOpenBcvPopover: (rect: BcvAnchorRect) => void;
   onPriorChapter: () => void;
@@ -41,19 +39,16 @@ interface TopBarProps {
   onNextVerse: () => void;
   onNextChapter: () => void;
   onDirectInput: (val: string) => void;
-  onChangeSCode: (code: string) => void;
   onApplyMark: (type: 'hl' | 'ul', color: string) => void;
   onClearMarks: () => void;
-  onOpenSheet: () => void;
+  onToggleBottomSheet: (checked: boolean) => void;
   directInputRef: React.RefObject<HTMLInputElement | null>;
-  scodeInputRef: React.RefObject<HTMLInputElement | null>;
 }
 
 export function TopBar({
   mode,
   pos,
-  scode,
-  hasPackData,
+  showBottomSheet,
   onSetMode,
   onOpenBcvPopover,
   onPriorChapter,
@@ -61,23 +56,16 @@ export function TopBar({
   onNextVerse,
   onNextChapter,
   onDirectInput,
-  onChangeSCode,
   onApplyMark,
   onClearMarks,
-  onOpenSheet,
+  onToggleBottomSheet,
   directInputRef,
-  scodeInputRef,
 }: TopBarProps) {
   const [directVal, setDirectVal] = useState('');
-  const [codeVal, setCodeVal] = useState(scode);
   const [openPal, setOpenPal] = useState<{ kind: 'hl' | 'ul'; top: number; left: number } | null>(
     null
   );
   const palWrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setCodeVal(scode);
-  }, [scode]);
 
   useEffect(() => {
     if (!openPal) return;
@@ -159,18 +147,6 @@ export function TopBar({
                 {Bibleinfo.getFullBookName(pos.b)} {pos.c + 1}:{pos.v + 1}
               </span>
             </button>
-
-            {hasPackData && (
-              <button
-                type="button"
-                onClick={onOpenSheet}
-                title="선택 구절 지식 카드 열기"
-                className="mr-0.5 flex items-center gap-0.5 whitespace-nowrap rounded bg-[var(--gold)] px-1.5 py-0.5 text-[11px] font-bold text-white hover:opacity-90"
-              >
-                <Star className="h-3 w-3 fill-white" />
-                <span>해설</span>
-              </button>
-            )}
 
             <button
               type="button"
@@ -287,21 +263,23 @@ export function TopBar({
             )}
           </div>
 
-          {/* Strong's Code Control */}
-          <input
-            ref={scodeInputRef}
-            type="text"
-            value={codeVal}
-            onChange={(e) => setCodeVal(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                onChangeSCode(codeVal);
-              }
-            }}
-            placeholder="H1"
-            title="원어코드 입력 (Ctrl+G)"
-            className="w-20 shrink-0 rounded-md border border-white/20 bg-white/10 px-2 py-1 text-center font-mono text-xs font-bold text-white placeholder:text-white/55 focus:bg-white focus:text-[var(--navy)] focus:placeholder:text-[var(--ink-soft)]"
-          />
+          {/* Bottom Knowledge Sheet Toggle Option */}
+          <label
+            title="구절을 선택할 때 하단 성경배경 확장창 표시"
+            className={`inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              showBottomSheet
+                ? 'border-[var(--gold)] bg-[var(--gold)]/25 text-white'
+                : 'border-white/20 bg-white/10 text-white/90 hover:bg-white/20'
+            }`}
+          >
+            <input
+              type="checkbox"
+              checked={showBottomSheet}
+              onChange={(e) => onToggleBottomSheet(e.target.checked)}
+              className="h-3.5 w-3.5 cursor-pointer accent-[var(--gold)]"
+            />
+            <span>하단 배경창</span>
+          </label>
         </div>
       )}
     </header>

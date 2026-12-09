@@ -1,8 +1,8 @@
 export type AppMode = 'bible' | 'apocrypha' | 'sermon' | 'office' | 'timeline';
 
-export type DrawerTool = '' | 'search' | 'extract' | 'data' | 'packs' | 'settings' | 'help';
+export type DrawerTool = '' | 'search' | 'extract' | 'data' | 'settings' | 'help';
 
-export type PaneKind = '성경역본' | '성경주석' | '코드역본' | '원어사전';
+export type PaneKind = '성경역본' | '성경주석' | '코드역본' | '원어사전' | '성경배경';
 
 export type ColumnLetter = 'A' | 'B' | 'C' | 'D';
 
@@ -115,6 +115,7 @@ export interface AppSettings {
   bSearchBookNameAbbr: boolean;
   bExtractCCBNewLine: boolean;
   SearchBCVFront: boolean;
+  ShowBottomKnowledgeSheet: boolean;
 }
 
 export interface SearchHit {

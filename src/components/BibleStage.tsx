@@ -22,10 +22,14 @@ import type {
   PaneKind,
   VerseMark,
 } from '../types/bible';
-import { getBookIdByIndex, type UnifiedChapterPack } from '../utils/packLoader';
+import {
+  getBookIdByIndex,
+  type SharedPackRegistry,
+  type UnifiedChapterPack,
+} from '../utils/packLoader';
 import { codeToHtml, lexiconToHtml, parsingToHtml, txtToHtml } from '../utils/textRender';
 import type { BcvAnchorRect } from './BcvPopover';
-import { getPackFor } from './KnowledgeSheet';
+import { getPackFor, KnowledgePanel } from './KnowledgeSheet';
 
 export function getTextOffsetWithin(root: Node, targetNode: Node, targetOffset: number): number {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -224,7 +228,7 @@ const VerseRow = memo(function VerseRow({
         ref={bodyRef}
         data-verse-body="1"
         className={`font-body-dynamic break-words ${
-          hasPackData
+          hasPackData && settings.ShowBottomKnowledgeSheet
             ? 'underline decoration-dotted decoration-[var(--gold)]/60 underline-offset-4'
             : ''
         }`}
@@ -241,6 +245,8 @@ interface BibleStageProps {
   marks: MarksMap;
   packs: Record<string, IeumPack>;
   unifiedBooks?: Record<string, Record<string, UnifiedChapterPack>>;
+  sharedRegistry?: SharedPackRegistry | null;
+  onEnsureBookPack?: (bookIndex: number) => void;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   onSelectVerse: (b: number, c: number, v: number, openSheetIfData: boolean) => void;
   onSelectCode: (code: string) => void;
@@ -274,6 +280,8 @@ export function BibleStage({
   marks,
   packs,
   unifiedBooks,
+  sharedRegistry,
+  onEnsureBookPack,
   onUpdateSettings,
   onSelectVerse,
   onSelectCode,
@@ -310,6 +318,55 @@ export function BibleStage({
     return settings.ColumnDShow;
   });
 
+  // Ensure book packs are loaded for any visible '성경배경' pane (including pinned/unsynced panes)
+  useEffect(() => {
+    if (!onEnsureBookPack) return;
+    for (const col of visibleCols) {
+      const twoRows = Boolean(settings[`ColumnRows2${col}` as keyof AppSettings]);
+      const paneList: PaneId[] = twoRows
+        ? [`${col}1` as PaneId, `${col}2` as PaneId]
+        : [`${col}1` as PaneId];
+      for (const pid of paneList) {
+        const kind = settings[`ColumnKind${pid}` as keyof AppSettings] as PaneKind;
+        if (kind !== '성경배경') continue;
+        const syncKey = `ColumnSync${pid}` as keyof AppSettings;
+        const targetPos = settings[syncKey] ? pos : panePositions[pid] || pos;
+        const bid = getBookIdByIndex(targetPos.b);
+        if (bid && !unifiedBooks?.[bid]) {
+          onEnsureBookPack(targetPos.b);
+        }
+      }
+    }
+  }, [
+    pos,
+    panePositions,
+    unifiedBooks,
+    onEnsureBookPack,
+    settings.ColumnBShow,
+    settings.ColumnCShow,
+    settings.ColumnDShow,
+    settings.ColumnRows2A,
+    settings.ColumnRows2B,
+    settings.ColumnRows2C,
+    settings.ColumnRows2D,
+    settings.ColumnSyncA1,
+    settings.ColumnSyncA2,
+    settings.ColumnSyncB1,
+    settings.ColumnSyncB2,
+    settings.ColumnSyncC1,
+    settings.ColumnSyncC2,
+    settings.ColumnSyncD1,
+    settings.ColumnSyncD2,
+    settings.ColumnKindA1,
+    settings.ColumnKindA2,
+    settings.ColumnKindB1,
+    settings.ColumnKindB2,
+    settings.ColumnKindC1,
+    settings.ColumnKindC2,
+    settings.ColumnKindD1,
+    settings.ColumnKindD2,
+  ]);
+
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       for (const col of visibleCols) {
@@ -317,7 +374,7 @@ export function BibleStage({
         const paneList: PaneId[] = twoRows ? [`${col}1` as PaneId, `${col}2` as PaneId] : [`${col}1` as PaneId];
         for (const pid of paneList) {
           const kind = settings[`ColumnKind${pid}` as keyof AppSettings] as PaneKind;
-          if (kind === '원어사전') continue;
+          if (kind === '원어사전' || kind === '성경배경') continue;
           const saveKey = `ColumnSave${pid}` as keyof AppSettings;
           const syncKey = `ColumnSync${pid}` as keyof AppSettings;
           const names = getStoreNames(store, kind).filter((n) => !HIDE_NAMES.includes(n));
@@ -470,13 +527,14 @@ export function BibleStage({
     const activeName = names.includes(savedName) ? savedName : names[0] || '';
 
     const isLex = kind === '원어사전';
+    const isBg = kind === '성경배경';
     const isSdb =
       kind === '코드역본' ||
       /strong|원어코드|코드/i.test(activeName) ||
       store.bible[activeName]?.ext === 'sdb';
     const isParsing = /파싱|분해/i.test(activeName);
 
-    const rows = !isLex && activeName ? getChapterRows(store, activeName, pPos.b, pPos.c) : null;
+    const rows = !isLex && !isBg && activeName ? getChapterRows(store, activeName, pPos.b, pPos.c) : null;
     const verseCount = Bibleinfo.getVerseNumber(pPos.b, pPos.c);
     const unifiedBookId = !isLex ? getBookIdByIndex(pPos.b) : null;
     const unifiedChap = unifiedBookId ? unifiedBooks?.[unifiedBookId]?.[String(pPos.c + 1)] : null;
@@ -534,22 +592,28 @@ export function BibleStage({
               ))}
             </select>
 
-            <select
-              aria-label={`${paneId} 역본/사전 선택`}
-              value={activeName}
-              onChange={(e) => onUpdateSettings({ [saveKey]: e.target.value })}
-              className="max-w-[130px] truncate rounded border border-[var(--line)] bg-[var(--card)] px-1.5 py-0.5 text-[11.5px] font-medium text-[var(--ink)]"
-            >
-              {names.length === 0 ? (
-                <option value="">(미등록)</option>
-              ) : (
-                names.map((n) => (
-                  <option key={n} value={n}>
-                    {displayName(n)}
-                  </option>
-                ))
-              )}
-            </select>
+            {isBg ? (
+              <span className="truncate rounded border border-[var(--line-soft)] bg-[var(--night)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-soft)]">
+                66권 통합 배경
+              </span>
+            ) : (
+              <select
+                aria-label={`${paneId} 역본/사전 선택`}
+                value={activeName}
+                onChange={(e) => onUpdateSettings({ [saveKey]: e.target.value })}
+                className="max-w-[130px] truncate rounded border border-[var(--line)] bg-[var(--card)] px-1.5 py-0.5 text-[11.5px] font-medium text-[var(--ink)]"
+              >
+                {names.length === 0 ? (
+                  <option value="">(미등록)</option>
+                ) : (
+                  names.map((n) => (
+                    <option key={n} value={n}>
+                      {displayName(n)}
+                    </option>
+                  ))
+                )}
+              </select>
+            )}
           </div>
 
           <div className="flex items-center gap-1">
@@ -617,6 +681,20 @@ export function BibleStage({
         )}
 
         {/* Pane Body */}
+        {isBg ? (
+          <div id={`body${paneId}`} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <KnowledgePanel
+              bookIndex={pPos.b}
+              chapIndex={pPos.c}
+              verseOneBased={pPos.v + 1}
+              packs={packs}
+              unifiedPack={unifiedChap}
+              sharedRegistry={sharedRegistry}
+              isLoading={Boolean(unifiedBookId && !unifiedBooks?.[unifiedBookId])}
+              compact
+            />
+          </div>
+        ) : (
         <div
           id={`body${paneId}`}
           ref={(el) => {
@@ -704,6 +782,7 @@ export function BibleStage({
             </div>
           )}
         </div>
+        )}
       </section>
     );
   };
