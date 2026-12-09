@@ -35,10 +35,10 @@ const TILE_LAYERS: Record<
   },
   modern: {
     label: '현대 지도',
-    desc: '깔끔한 현대 국경·지명 대조 지도',
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{y}/{x}{r}.png',
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    desc: '현대 국가·도시·도로가 선명하게 표시된 현대 대조 지도',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    maxZoom: 18,
+    attribution: 'Tiles &copy; Esri',
   },
 };
 
