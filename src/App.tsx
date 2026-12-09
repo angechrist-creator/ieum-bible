@@ -366,13 +366,27 @@ export default function App() {
         return;
       }
       setScode(normalized);
-      updateSettings({
-        SCode: normalized,
-        ColumnDShow: true,
-        ColumnKindD1: '원어사전',
+      setSettings((prev) => {
+        const visibleCols: ColumnLetter[] = ['A'];
+        if (prev.ColumnBShow) visibleCols.push('B');
+        if (prev.ColumnCShow) visibleCols.push('C');
+        if (prev.ColumnDShow) visibleCols.push('D');
+
+        const hasVisibleLexicon = visibleCols.some((col) => {
+          const k1 = prev[`ColumnKind${col}1` as keyof AppSettings];
+          const k2 = prev[`ColumnKind${col}2` as keyof AppSettings];
+          const twoRows = Boolean(prev[`ColumnRows2${col}` as keyof AppSettings]);
+          return k1 === '원어사전' || (twoRows && k2 === '원어사전');
+        });
+
+        const next: AppSettings = hasVisibleLexicon
+          ? { ...prev, SCode: normalized }
+          : { ...prev, SCode: normalized, ColumnDShow: true, ColumnKindD1: '원어사전' };
+        safeStore.setItem('bethset', JSON.stringify(next));
+        return next;
       });
     },
-    [notify, updateSettings]
+    [notify]
   );
 
   // Highlighting / Underlining selected range inside a verse
