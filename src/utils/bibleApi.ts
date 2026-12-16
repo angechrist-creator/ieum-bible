@@ -3,7 +3,7 @@ export interface ApocryphaBookPayload {
   name: string;
   chapters: {
     chapter: number;
-    verses: { verse: number; text: string }[];
+    verses: { verse: number; text: string; ko?: string }[];
   }[];
 }
 

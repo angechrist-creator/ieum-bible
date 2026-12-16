@@ -44,6 +44,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [retryTick, setRetryTick] = useState(0);
   const [query, setQuery] = useState<string>('');
+  const [langMode, setLangMode] = useState<'both' | 'ko' | 'en'>('both');
 
   const meta = useMemo(
     () => APOCRYPHA_BOOKS.find((b) => b.slug === selectedSlug) || APOCRYPHA_BOOKS[0],
@@ -86,11 +87,13 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
   const searchHits = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q || !bookData) return null;
-    const list: { chapter: number; verse: number; text: string }[] = [];
+    const list: { chapter: number; verse: number; text: string; ko?: string }[] = [];
     for (const ch of bookData.chapters) {
       for (const v of ch.verses) {
-        if (v.text.toLowerCase().includes(q)) {
-          list.push({ chapter: ch.chapter, verse: v.verse, text: v.text });
+        const hitEn = v.text.toLowerCase().includes(q);
+        const hitKo = (v.ko || '').toLowerCase().includes(q);
+        if (hitEn || hitKo) {
+          list.push({ chapter: ch.chapter, verse: v.verse, text: v.text, ko: v.ko });
         }
       }
     }
@@ -112,7 +115,7 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
             <span>구약 외경 · 제2경전 (18권)</span>
           </div>
           <p className="mt-0.5 text-[10.5px] text-white/75">
-            앱 내장 영문 번역본 (오프라인 · 서버 불필요)
+            앱 내장 영·한 대조본 (오프라인 · 서버 불필요)
           </p>
         </div>
 
@@ -240,24 +243,49 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
             )}
           </div>
 
-          <div className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-2 h-3.5 w-3.5 text-[var(--ink-soft)]" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`${meta.ko} 본문 검색 (영문)`}
-              className="w-52 rounded-md border border-[var(--line)] bg-[var(--card)] py-1 pl-7 pr-6 text-xs text-[var(--ink)] placeholder:text-[var(--ink-soft)]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="absolute right-1.5 text-[var(--ink-soft)] hover:text-[var(--navy)]"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center rounded-md border border-[var(--line)] bg-[var(--card)] p-0.5 text-[11px] font-semibold">
+              {(
+                [
+                  ['both', '영·한 대조'],
+                  ['ko', '한글만'],
+                  ['en', '영문만'],
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setLangMode(mode)}
+                  className={`rounded px-2 py-0.5 transition-colors ${
+                    langMode === mode
+                      ? 'bg-[var(--navy)] text-white'
+                      : 'text-[var(--ink-soft)] hover:text-[var(--navy)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative flex items-center">
+              <Search className="pointer-events-none absolute left-2 h-3.5 w-3.5 text-[var(--ink-soft)]" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`${meta.ko} 검색 (한글·영문)`}
+                className="w-52 rounded-md border border-[var(--line)] bg-[var(--card)] py-1 pl-7 pr-6 text-xs text-[var(--ink)] placeholder:text-[var(--ink-soft)]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="absolute right-1.5 text-[var(--ink-soft)] hover:text-[var(--navy)]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </header>
 
@@ -296,16 +324,33 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
                     style={{ fontSize: `${settings.FontSize}pt`, lineHeight: settings.LineHeight }}
                     className="block w-full rounded-md border border-[var(--line-soft)] bg-[var(--card)] px-3 py-2 text-left hover:border-[var(--gold)]"
                   >
-                    <span className="mr-2 font-sans text-xs font-bold text-[var(--blue)]">
-                      {meta.ko} {h.chapter}:{h.verse}
-                    </span>
-                    <span className="font-body-dynamic text-[var(--ink)]">{h.text}</span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="shrink-0 font-sans text-xs font-bold text-[var(--blue)]">
+                        {meta.ko} {h.chapter}:{h.verse}
+                      </span>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        {langMode !== 'ko' && (
+                          <div className="font-body-dynamic text-[var(--ink)]">{h.text}</div>
+                        )}
+                        {langMode !== 'en' && h.ko && (
+                          <div
+                            className={`font-body-dynamic ${
+                              langMode === 'both'
+                                ? 'text-[0.95em] text-[var(--navy)]'
+                                : 'text-[var(--ink)]'
+                            }`}
+                          >
+                            {h.ko}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </button>
                 ))
               )}
             </div>
           ) : currentChapter ? (
-            <div className="mx-auto max-w-4xl space-y-1.5">
+            <div className="mx-auto max-w-4xl space-y-2.5">
               {currentChapter.verses.map((v) => (
                 <div
                   key={v.verse}
@@ -313,12 +358,32 @@ export function ApocryphaStage({ settings, onNotify }: ApocryphaStageProps) {
                     fontSize: `${settings.FontSize}pt`,
                     lineHeight: settings.LineHeight,
                   }}
-                  className="rounded-md px-2 py-1 hover:bg-black/[0.03]"
+                  className="rounded-md border-b border-[var(--line-soft)]/60 px-2.5 py-2 last:border-b-0 hover:bg-black/[0.03]"
                 >
-                  <span className="mr-2 font-sans text-[0.85em] font-bold text-[var(--blue)] tabular-nums">
-                    ({v.verse})
-                  </span>
-                  <span className="font-body-dynamic text-[var(--ink)]">{v.text}</span>
+                  {langMode !== 'ko' && (
+                    <div>
+                      <span className="mr-2 font-sans text-[0.85em] font-bold text-[var(--blue)] tabular-nums">
+                        ({v.verse})
+                      </span>
+                      <span className="font-body-dynamic text-[var(--ink)]">{v.text}</span>
+                    </div>
+                  )}
+                  {langMode !== 'en' && v.ko && (
+                    <div
+                      className={
+                        langMode === 'both'
+                          ? 'mt-1.5 border-l-2 border-[var(--gold)]/60 pl-3 font-body-dynamic text-[0.96em] text-[var(--navy)]'
+                          : 'font-body-dynamic text-[var(--ink)]'
+                      }
+                    >
+                      {langMode === 'ko' && (
+                        <span className="mr-2 font-sans text-[0.85em] font-bold text-[var(--blue)] tabular-nums">
+                          ({v.verse})
+                        </span>
+                      )}
+                      <span>{v.ko}</span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
