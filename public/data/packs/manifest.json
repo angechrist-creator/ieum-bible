@@ -1,7 +1,7 @@
 {
-  "schema": "ieum.knowledge-manifest/3.2-nkrv-enriched",
+  "schema": "ieum.knowledge-manifest/3.3-nkrv-deep",
   "standard": "개역개정 (NKRV)",
-  "generated": "2026-12-16T02:40:20.256Z",
+  "generated": "2026-12-16T08:38:52.912Z",
   "books": {
     "1CH": [
       1,
@@ -1331,7 +1331,7 @@
     "canonicalEntities": 1160,
     "sharedAssets": 515,
     "figureSvgs": 36,
-    "enrichedCardsAdded": 506,
+    "enrichedCardsAdded": 1298,
     "chaptersWithProse": 1189
   }
 }
